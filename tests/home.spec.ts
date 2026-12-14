@@ -32,6 +32,11 @@ test("switches languages without horizontal overflow", async ({ page }) => {
     await page.getByRole("combobox").selectOption(locale);
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     await expect(page.locator("nav a").first()).toHaveText(about);
+    await expect(page.locator("#cert li")).toHaveCount(6);
+    await expect(page.locator("#contact a")).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/liviaemb/",
+    );
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

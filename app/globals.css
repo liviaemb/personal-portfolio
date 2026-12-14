@@ -176,3 +176,16 @@ label:focus-within {
     padding: 5rem 0;
   }
 }
+.profile-list > * + * {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #20201e33;
+}
+.profile-list small {
+  color: var(--color-wine);
+}
+.profile-list h3 {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  margin: 0.35rem 0;
+  letter-spacing: -0.025em;
+}

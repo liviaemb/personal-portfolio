@@ -6,7 +6,7 @@ Static-first portfolio built with Next.js App Router, TypeScript, Tailwind CSS a
 
 Use Node.js 24 and npm. Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
 
-Edit translated content in `app/messages.ts` and theme tokens in `app/globals.css`. Before publishing, set SITE_URL to the verified public origin at build time for canonical and hreflang links (defaults to http://localhost:3000). Review the OURTRIP case study, work history, tools, certifications and contact links before replacing placeholders.
+Edit translated content in `app/messages.ts` and theme tokens in `app/globals.css`. Before publishing, set SITE_URL to the verified public origin at build time for canonical and hreflang links (defaults to http://localhost:3000). The OURTRIP case study is still a placeholder.
 
 ## Validation
 
