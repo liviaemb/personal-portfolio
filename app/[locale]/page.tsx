@@ -4,18 +4,7 @@ export default async function Home({ params }: Props) {
   const { locale } = await params,
     t = translate(locale);
   const brand = (
-    <a className="brand flex items-center gap-3" href="#top">
-      <svg width="30" height="30" viewBox="-15 -15 30 30" aria-hidden="true">
-        {[0, 30, 60, 90, 120, 150].map((i) => (
-          <path
-            key={i}
-            transform={`rotate(${i})`}
-            d="M0 -15V15"
-            stroke="#78263D"
-            strokeWidth="4"
-          />
-        ))}
-      </svg>
+    <a className="brand" href="#top">
       LÍVIA MOURA
     </a>
   );

@@ -65,7 +65,7 @@ export function Study({
               <ellipse
                 key={i}
                 rx={119 + index * 5}
-                ry={53 + 12 * Math.sin(a * 3)}
+                ry={(53 + 12 * Math.sin(a * 3)).toFixed(3)}
                 transform={`translate(${x.toFixed(3)} ${y.toFixed(3)}) rotate(${i * (1.607 + index * 1.607)})`}
               />
             );
