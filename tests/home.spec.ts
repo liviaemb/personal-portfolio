@@ -17,6 +17,12 @@ test("English default, keyboard skip link and section navigation", async ({
 });
 test("switches languages without horizontal overflow", async ({ page }) => {
   await page.goto("/en");
+  await expect(page.locator("select option")).toHaveText([
+    "English",
+    "Português (Brasil)",
+    "Español",
+    "Français",
+  ]);
   for (const [locale, about] of Object.entries({
     "pt-BR": "Sobre",
     es: "Sobre mí",

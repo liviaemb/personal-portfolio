@@ -1,6 +1,13 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+const languageNames: Record<string, string> = {
+  en: "English",
+  "pt-BR": "Português (Brasil)",
+  es: "Español",
+  fr: "Français",
+};
+
 export function Language({
   locale,
   label,
@@ -15,14 +22,14 @@ export function Language({
     <label className="relative flex items-center">
       {locale.toUpperCase()} ﹀
       <select
-        className="absolute inset-0 w-full opacity-0 cursor-pointer"
+        className="normal-case absolute inset-0 w-full opacity-0 cursor-pointer"
         aria-label={label}
         value={locale}
         onChange={(e) => router.push("/" + e.target.value + location.hash)}
       >
         {locales.map((l) => (
           <option key={l} value={l} lang={l}>
-            {new Intl.DisplayNames([l], { type: "language" }).of(l)}
+            {languageNames[l] ?? l}
           </option>
         ))}
       </select>
