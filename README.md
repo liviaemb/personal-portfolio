@@ -21,3 +21,12 @@ npm test
 ```
 
 Playwright starts the production server and checks navigation and locale switching at desktop and mobile sizes. Set CHROMIUM_PATH to use an existing Chromium executable. Run `npm start` separately for a manual preview after building.
+
+## Professional profile
+
+The profile covers 5+ years of experience, four industry domains and three academic qualifications. The exchange in Canada is listed separately from the qualifications. English is the default locale.
+
+- Update roles, project dates, tools, certificates and approved personal metrics in `app/profile.ts`. Keep narrative copy in `app/messages.ts` for all four languages.
+- Render the timeline and native keyboard-accessible disclosures in `app/profile-sections.tsx`. Certificate records accept an optional local badge path and official verification URL. Leave these absent until verified.
+- Use `app/metrics.tsx` for approved figures only. Project scope requires the project name and belongs inside the relevant project. Keep reach, retention, coverage and compliance figures out of the repository and build until approved.
+- Playwright checks localized headings, accent rendering in the wordmark text, timeline controls, approved totals and viewport width with all projects expanded. Review source and generated content for confidential information before publishing.

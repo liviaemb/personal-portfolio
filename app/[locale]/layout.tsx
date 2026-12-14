@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
     title: "LÍVIA MOURA — " + t("role"),
-    description: t("role") + " · " + t("focus"),
+    description: t("role") + " · 5+ " + t("years") + " · " + t("focus"),
     alternates: {
       canonical: "/" + locale,
       languages: {
