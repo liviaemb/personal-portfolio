@@ -13,13 +13,8 @@ function DateLabel({ month, locale }: { month: string; locale: string }) {
     </time>
   );
 }
-function MainSkills({ label, tools }: { label: string; tools: string }) {
-  return (
-    <div className="mt-4 font-mono text-sm">
-      <strong>{label}</strong>
-      <div>{tools}</div>
-    </div>
-  );
+function Skills({ tools }: { tools: string }) {
+  return <div className="mt-4 font-mono text-sm">{tools}</div>;
 }
 export function Timeline({ locale, t }: Props) {
   function period(start: string, end: string | null) {
@@ -48,10 +43,7 @@ export function Timeline({ locale, t }: Props) {
                 </summary>
                 <div>
                   <p>{t(key)}</p>
-                  <MainSkills
-                    label={t("mainSkills")}
-                    tools={t(`${key}Skills` as const)}
-                  />
+                  <Skills tools={t(`${key}Skills` as const)} />
                 </div>
               </details>
             ))
@@ -61,7 +53,7 @@ export function Timeline({ locale, t }: Props) {
               <p>
                 {t("lead")} {t("mentor")}
               </p>
-              <MainSkills label={t("mainSkills")} tools={job.tools} />
+              <Skills tools={job.tools} />
             </>
           )}
         </li>

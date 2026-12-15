@@ -117,10 +117,16 @@ for (const [locale, [education, headline, bank, analyst]] of Object.entries(
         await page.keyboard.press("Tab");
       }
       await expect(entries.nth(1)).toContainText("Microsoft Visual Studio");
-      await expect(entries.nth(1).locator("strong + div")).toContainText(
-        "Visual Studio",
-      );
-      await expect(page.locator("#experience strong:visible")).toHaveCount(6);
+      const skills = page.locator("#experience p + div:visible");
+      await expect(skills).toHaveText([
+        /^REST Assured, Playwright,/,
+        /^REST Assured, Java,/,
+        /^Visual Studio,/,
+        /^Microsoft Power Virtual Agents,/,
+        /Layer7, Azure API Management$/,
+        /^Selenium, C#, Playwright, TypeScript,/,
+      ]);
+      await expect(page.locator("#experience strong")).toHaveCount(0);
       await expect(page.locator("details[open]")).toHaveCount(5);
       expect(
         await page.evaluate(

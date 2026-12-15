@@ -25,7 +25,6 @@ const en = {
   analyst: "QA Analyst",
   bank: "I automated financial services API tests with Java and REST Assured, ran them in GitHub Actions and tested integrations between systems.",
   currentClient: "Current client",
-  mainSkills: "Main Skills",
   development: "Development Tools",
   hospital:
     "I tested healthcare and financial systems and automated tests using Microsoft Visual Studio.",
@@ -95,7 +94,6 @@ const messages: Record<string, typeof en> = {
     analyst: "Analista de QA",
     bank: "Automatizei testes de APIs financeiras com Java e REST Assured, executei os testes no GitHub Actions e validei integrações entre sistemas.",
     currentClient: "Cliente atual",
-    mainSkills: "Principais competências",
     development: "Ferramentas de desenvolvimento",
     hospital:
       "Testei sistemas de saúde e financeiros e automatizei testes com o Microsoft Visual Studio.",
@@ -163,7 +161,6 @@ const messages: Record<string, typeof en> = {
     analyst: "Analista de QA",
     bank: "Automaticé pruebas de API financieras con Java y REST Assured, las ejecuté en GitHub Actions y validé integraciones entre sistemas.",
     currentClient: "Cliente actual",
-    mainSkills: "Competencias principales",
     development: "Herramientas de desarrollo",
     hospital:
       "Probé sistemas sanitarios y financieros y automaticé pruebas con Microsoft Visual Studio.",
@@ -231,7 +228,6 @@ const messages: Record<string, typeof en> = {
     analyst: "Analyste QA",
     bank: "J’ai automatisé les tests d’API financières avec Java et REST Assured, exécuté ces tests dans GitHub Actions et vérifié les intégrations entre systèmes.",
     currentClient: "Client actuel",
-    mainSkills: "Compétences principales",
     development: "Outils de développement",
     hospital:
       "J’ai testé des systèmes de santé et des systèmes financiers et automatisé des tests avec Microsoft Visual Studio.",
