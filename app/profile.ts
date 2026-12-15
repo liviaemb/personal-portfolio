@@ -24,21 +24,17 @@ export const roles = [
 export const stack = [
   ["automation", "Playwright, REST Assured, Selenium"],
   ["programming", "TypeScript, Java, C#, SQL"],
-  ["api", "Postman, Bruno"],
+  ["api", "Postman, Bruno, Insomnia"],
   ["performance", "JMeter"],
   ["ci", "GitHub Actions, Azure DevOps"],
-  ["management", "Jira, Xray"],
+  ["management", "Azure DevOps, Jira, Xray, ClickUp"],
   ["database", "MongoDB, DBeaver"],
-  ["frameworks", "Cucumber, JUnit"],
+  ["frameworks", "Cucumber, JUnit, xUnit"],
   ["cloud", "Microsoft Azure, Azure API Management, Layer7"],
-  ["ai", "GitHub Copilot"],
+  ["development", "Visual Studio"],
+  ["ai", "GitHub Copilot, Microsoft Copilot, Claude, ChatGPT"],
 ] as const;
-export const education = [
-  ["mba", "USP/ESALQ"],
-  ["systems"],
-  ["nursing"],
-  ["exchange"],
-] as const;
+export const education = ["mba", "systems", "nursing", "exchange"] as const;
 export const personalMetrics = [
   ["5+", "years"],
   ["4", "industries"],

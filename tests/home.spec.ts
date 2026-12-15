@@ -84,11 +84,26 @@ for (const [locale, [education, headline, bank, analyst]] of Object.entries(
       await expect(page.locator("#experience")).toContainText(analyst);
       await expect(page.locator("#education h2")).toContainText(education);
       await expect(page.locator("#education li")).toHaveCount(4);
-      await expect(page.locator("#stack dt")).toHaveCount(10);
+      await expect(page.locator("#stack dt")).toHaveCount(11);
+      const technologies = page.locator("#stack dd");
+      for (const tools of [
+        "Postman, Bruno, Insomnia",
+        "Azure DevOps, Jira, Xray, ClickUp",
+        "GitHub Actions, Azure DevOps",
+        "Cucumber, JUnit, xUnit",
+        "GitHub Copilot, Microsoft Copilot, Claude, ChatGPT",
+        "Visual Studio",
+      ]) {
+        await expect(technologies).toContainText([tools]);
+      }
+      await expect(page.locator("#experience h4")).toContainText("Bradesco");
       await expect(page.locator("#cert")).toContainText("CTFL v4");
       await expect(page.locator("#cert")).toContainText("AI-900");
       const entries = page.locator("#experience details");
       await expect(entries).toHaveCount(5);
+      await expect(entries.first().locator("summary")).toContainText(
+        "Bradesco",
+      );
       await expect(entries.first().locator("p")).toContainText(bank);
       await entries.first().locator("summary").focus();
       for (const entry of await entries.all()) {
@@ -101,6 +116,11 @@ for (const [locale, [education, headline, bank, analyst]] of Object.entries(
         expect(description.replace("Layer7", "")).not.toMatch(/[0-9%]/);
         await page.keyboard.press("Tab");
       }
+      await expect(entries.nth(1)).toContainText("Microsoft Visual Studio");
+      await expect(entries.nth(1).locator("strong + div")).toContainText(
+        "Visual Studio",
+      );
+      await expect(page.locator("#experience strong:visible")).toHaveCount(6);
       await expect(page.locator("details[open]")).toHaveCount(5);
       expect(
         await page.evaluate(

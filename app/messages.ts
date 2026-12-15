@@ -13,7 +13,7 @@ const en = {
   headline: "Background & expertise.",
   bio: "I’m Lívia Moura, a Senior QA Engineer based in Brazil, with over five years of experience in software quality, test automation and quality engineering.",
   approach:
-    "With an academic background in Nursing, Systems Analysis and Development, and an MBA in Project Management from USP/ESALQ, I bring a multidisciplinary perspective to technology, combining analytical thinking, technical expertise and a human-centered approach.",
+    "With an academic background in Nursing, Systems Analysis and Development, and an MBA in Project Management, I bring a multidisciplinary perspective to technology, combining analytical thinking, technical expertise and a human-centered approach.",
   domains:
     "My experience spans financial services, healthcare, aviation and conversational AI, building quality strategies for complex digital products.",
   numbers: "Engineering in Numbers",
@@ -24,7 +24,20 @@ const en = {
   mentor: "I also conduct technical interviews and mentor QA engineers.",
   analyst: "QA Analyst",
   bank: "I automated financial services API tests with Java and REST Assured, ran them in GitHub Actions and tested integrations between systems.",
-  hospital: "I tested healthcare and financial systems.",
+  currentClient: "Current client",
+  mainSkills: "Main Skills",
+  development: "Development Tools",
+  hospital:
+    "I tested healthcare and financial systems and automated tests using Microsoft Visual Studio.",
+  bankSkills:
+    "REST Assured, Java, GitHub Actions, Jira, Bruno, MongoDB, DBeaver, Mainframe",
+  hospitalSkills:
+    "Visual Studio, Test Automation, Functional Testing, Regression Testing, Healthcare Systems, Financial Systems",
+  crmSkills:
+    "Microsoft Power Virtual Agents, Conversational AI, CRM, Integration Testing",
+  migrationSkills:
+    "QA Leadership, API Testing, Postman, Layer7, Azure API Management",
+  aviationSkills: "Selenium, C#, Playwright, TypeScript, Chatbot Testing",
   crm: "I worked on a conversational AI chatbot for WhatsApp and its CRM integration for operations in Latin America.",
   migration:
     "I led QA for an API management migration involving Layer7 and Azure API Management.",
@@ -69,7 +82,7 @@ const messages: Record<string, typeof en> = {
     headline: "Formação e experiência.",
     bio: "Sou Lívia Moura, engenheira de QA sênior no Brasil. Trabalho há mais de cinco anos com qualidade de software, automação de testes e engenharia da qualidade.",
     approach:
-      "Minha formação em Enfermagem e em Análise e Desenvolvimento de Sistemas, junto ao MBA em Gestão de Projetos pela USP/ESALQ, me ajuda a combinar análise técnica e atenção às necessidades de quem usa o produto.",
+      "Minha formação em Enfermagem e em Análise e Desenvolvimento de Sistemas, junto ao MBA em Gestão de Projetos, me ajuda a combinar análise técnica e atenção às necessidades de quem usa o produto.",
     domains:
       "Desenvolvo estratégias de qualidade para produtos digitais complexos em serviços financeiros, saúde, aviação e IA conversacional.",
     numbers: "Engenharia em números",
@@ -81,7 +94,20 @@ const messages: Record<string, typeof en> = {
       "Também conduzo entrevistas técnicas e faço mentoria de profissionais de QA.",
     analyst: "Analista de QA",
     bank: "Automatizei testes de APIs financeiras com Java e REST Assured, executei os testes no GitHub Actions e validei integrações entre sistemas.",
-    hospital: "Testei sistemas de saúde e sistemas financeiros.",
+    currentClient: "Cliente atual",
+    mainSkills: "Principais competências",
+    development: "Ferramentas de desenvolvimento",
+    hospital:
+      "Testei sistemas de saúde e financeiros e automatizei testes com o Microsoft Visual Studio.",
+    bankSkills:
+      "REST Assured, Java, GitHub Actions, Jira, Bruno, MongoDB, DBeaver, Mainframe",
+    hospitalSkills:
+      "Visual Studio, Automação de testes, Testes funcionais, Testes de regressão, Sistemas de saúde, Sistemas financeiros",
+    crmSkills:
+      "Microsoft Power Virtual Agents, IA conversacional, CRM, Testes de integração",
+    migrationSkills:
+      "Liderança de QA, Testes de API, Postman, Layer7, Azure API Management",
+    aviationSkills: "Selenium, C#, Playwright, TypeScript, Testes de chatbot",
     crm: "Trabalhei em um chatbot de IA conversacional para WhatsApp e na integração com o CRM para as operações na América Latina.",
     migration:
       "Liderei a equipe de QA na migração da gestão de APIs envolvendo Layer7 e Azure API Management.",
@@ -124,7 +150,7 @@ const messages: Record<string, typeof en> = {
     headline: "Formación y experiencia.",
     bio: "Soy Lívia Moura, ingeniera sénior de QA en Brasil. Llevo más de cinco años trabajando en calidad de software, automatización de pruebas e ingeniería de calidad.",
     approach:
-      "Mi formación en Enfermería y en Análisis y Desarrollo de Sistemas, junto con un MBA en Gestión de Proyectos por la USP/ESALQ, me permite combinar el análisis técnico con la atención a las necesidades de las personas.",
+      "Mi formación en Enfermería y en Análisis y Desarrollo de Sistemas, junto con un MBA en Gestión de Proyectos, me permite combinar el análisis técnico con la atención a las necesidades de las personas.",
     domains:
       "Diseño estrategias de calidad para productos digitales complejos en servicios financieros, salud, aviación e IA conversacional.",
     numbers: "Ingeniería en cifras",
@@ -136,7 +162,20 @@ const messages: Record<string, typeof en> = {
       "También realizo entrevistas técnicas y acompaño a profesionales de QA como mentora.",
     analyst: "Analista de QA",
     bank: "Automaticé pruebas de API financieras con Java y REST Assured, las ejecuté en GitHub Actions y validé integraciones entre sistemas.",
-    hospital: "Probé sistemas sanitarios y financieros.",
+    currentClient: "Cliente actual",
+    mainSkills: "Competencias principales",
+    development: "Herramientas de desarrollo",
+    hospital:
+      "Probé sistemas sanitarios y financieros y automaticé pruebas con Microsoft Visual Studio.",
+    bankSkills:
+      "REST Assured, Java, GitHub Actions, Jira, Bruno, MongoDB, DBeaver, Mainframe",
+    hospitalSkills:
+      "Visual Studio, Automatización de pruebas, Pruebas funcionales, Pruebas de regresión, Sistemas sanitarios, Sistemas financieros",
+    crmSkills:
+      "Microsoft Power Virtual Agents, IA conversacional, CRM, Pruebas de integración",
+    migrationSkills:
+      "Liderazgo de QA, Pruebas de API, Postman, Layer7, Azure API Management",
+    aviationSkills: "Selenium, C#, Playwright, TypeScript, Pruebas de chatbot",
     crm: "Trabajé en un chatbot de IA conversacional para WhatsApp y en su integración con el CRM para las operaciones en América Latina.",
     migration:
       "Lideré el equipo de QA durante una migración de gestión de API con Layer7 y Azure API Management.",
@@ -179,7 +218,7 @@ const messages: Record<string, typeof en> = {
     headline: "Parcours et expertise.",
     bio: "Je suis Lívia Moura, ingénieure QA senior au Brésil. Depuis plus de cinq ans, je travaille dans la qualité logicielle, l’automatisation des tests et l’ingénierie qualité.",
     approach:
-      "Mes études en soins infirmiers et en analyse et développement de systèmes, complétées par un MBA en gestion de projet à l’USP/ESALQ, m’aident à associer rigueur technique et attention aux besoins des utilisateurs.",
+      "Mes études en soins infirmiers et en analyse et développement de systèmes, complétées par un MBA en gestion de projet, m’aident à associer rigueur technique et attention aux besoins des utilisateurs.",
     domains:
       "Je conçois des stratégies qualité pour des produits numériques complexes dans les services financiers, la santé, l’aviation et l’IA conversationnelle.",
     numbers: "L’ingénierie en chiffres",
@@ -191,7 +230,20 @@ const messages: Record<string, typeof en> = {
       "Je mène aussi des entretiens techniques et accompagne les ingénieurs QA dans leur progression.",
     analyst: "Analyste QA",
     bank: "J’ai automatisé les tests d’API financières avec Java et REST Assured, exécuté ces tests dans GitHub Actions et vérifié les intégrations entre systèmes.",
-    hospital: "J’ai testé des systèmes de santé et des systèmes financiers.",
+    currentClient: "Client actuel",
+    mainSkills: "Compétences principales",
+    development: "Outils de développement",
+    hospital:
+      "J’ai testé des systèmes de santé et des systèmes financiers et automatisé des tests avec Microsoft Visual Studio.",
+    bankSkills:
+      "REST Assured, Java, GitHub Actions, Jira, Bruno, MongoDB, DBeaver, Mainframe",
+    hospitalSkills:
+      "Visual Studio, Automatisation des tests, Tests fonctionnels, Tests de régression, Systèmes de santé, Systèmes financiers",
+    crmSkills:
+      "Microsoft Power Virtual Agents, IA conversationnelle, CRM, Tests d’intégration",
+    migrationSkills:
+      "Pilotage de la QA, Tests d’API, Postman, Layer7, Azure API Management",
+    aviationSkills: "Selenium, C#, Playwright, TypeScript, Tests de chatbot",
     crm: "J’ai travaillé sur un agent conversationnel utilisant l’IA sur WhatsApp et sur son intégration au CRM pour les activités en Amérique latine.",
     migration:
       "J’ai piloté les tests lors d’une migration de la gestion des API impliquant Layer7 et Azure API Management.",

@@ -13,6 +13,14 @@ function DateLabel({ month, locale }: { month: string; locale: string }) {
     </time>
   );
 }
+function MainSkills({ label, tools }: { label: string; tools: string }) {
+  return (
+    <div className="mt-4 font-mono text-sm">
+      <strong>{label}</strong>
+      <div>{tools}</div>
+    </div>
+  );
+}
 export function Timeline({ locale, t }: Props) {
   function period(start: string, end: string | null) {
     return (
@@ -38,15 +46,22 @@ export function Timeline({ locale, t }: Props) {
                     {period(start, end)}
                   </span>
                 </summary>
-                <p>{t(key)}</p>
+                <div>
+                  <p>{t(key)}</p>
+                  <MainSkills
+                    label={t("mainSkills")}
+                    tools={t(`${key}Skills` as const)}
+                  />
+                </div>
               </details>
             ))
           ) : (
             <>
+              <h4 className="font-bold">{t("currentClient")}: Bradesco</h4>
               <p>
                 {t("lead")} {t("mentor")}
               </p>
-              <p className="mt-4 font-mono text-sm">{job.tools}</p>
+              <MainSkills label={t("mainSkills")} tools={job.tools} />
             </>
           )}
         </li>
@@ -69,10 +84,9 @@ export function Stack({ t }: Pick<Props, "t">) {
 export function Education({ t }: Pick<Props, "t">) {
   return (
     <ul className="profile-list">
-      {education.map(([key, institution]) => (
+      {education.map((key) => (
         <li key={key}>
           <h3>{t(key)}</h3>
-          {institution}
         </li>
       ))}
     </ul>

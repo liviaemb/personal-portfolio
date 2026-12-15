@@ -296,7 +296,7 @@ summary:hover,
 details[open] summary {
   color: var(--color-wine);
 }
-details p {
+details > div {
   padding-bottom: 1.5rem;
 }
 @media (min-width: 700px) {
