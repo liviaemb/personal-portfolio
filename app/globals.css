@@ -189,3 +189,122 @@ label:focus-within {
   margin: 0.35rem 0;
   letter-spacing: -0.025em;
 }
+#about {
+  row-gap: 3rem;
+}
+section > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.metrics {
+  grid-column: 1/-1;
+  background: var(--color-wine);
+  color: var(--color-cream);
+  padding: clamp(1.5rem, 4vw, 4rem);
+}
+.metrics h3 {
+  font-size: clamp(1.45rem, 3vw, 2.5rem);
+}
+.metrics dl {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.metrics dl div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid #f5f1e866;
+  padding-top: 1rem;
+}
+.metrics dd {
+  order: -1;
+  color: var(--color-lime);
+  font: 600 clamp(3rem, 7vw, 6rem)/1 var(--font-display);
+  letter-spacing: -0.05em;
+  min-width: 2ch;
+}
+.timeline {
+  padding-left: 0.4rem;
+}
+.timeline li {
+  position: relative;
+  padding-left: clamp(1.25rem, 3vw, 3rem);
+}
+.timeline li:first-child {
+  padding-bottom: 3rem;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--color-wine);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+.timeline li:first-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1rem;
+  bottom: -1rem;
+  border-left: 1px solid var(--color-wine);
+}
+.timeline small {
+  display: block;
+  color: var(--color-wine);
+}
+.timeline h3 {
+  font-size: clamp(1.65rem, 3vw, 3rem);
+  margin: 0.5rem 0;
+}
+details {
+  border-top: 1px solid #20201e55;
+}
+details:last-child {
+  border-bottom: 1px solid #20201e55;
+}
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  cursor: pointer;
+  font-weight: 700;
+  gap: 1rem;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  flex: none;
+  border: solid var(--color-wine);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-right: 0.5rem;
+}
+details[open] summary::after {
+  transform: rotate(225deg);
+}
+summary:hover,
+details[open] summary {
+  color: var(--color-wine);
+}
+details > div {
+  padding-bottom: 1.5rem;
+}
+@media (min-width: 700px) {
+  .metrics dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .metrics dl div {
+    flex-direction: column;
+    align-items: start;
+  }
+}
