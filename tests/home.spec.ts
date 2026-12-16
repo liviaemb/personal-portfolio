@@ -1,32 +1,73 @@
 import { test, expect } from "@playwright/test";
-test("English default, keyboard skip link and section navigation", async ({
-  page,
-}) => {
+test("English default, keyboard skip link", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/en$/);
   await page.keyboard.press("Tab");
   await expect(page.getByText("Skip to content")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-  for (const section of ["about", "work", "experience", "contact"]) {
-    await page.locator(`nav a[href="#${section}"]`).click();
-    await expect(page.locator("#" + section)).toBeInViewport();
-    await expect(page).toHaveURL("/en#" + section);
-    const header = page.locator("header");
-    await expect(header).toHaveCSS("position", "sticky");
-    const bounds = await header.evaluate((el) =>
-      el.getBoundingClientRect().toJSON(),
-    );
-    expect(bounds.top).toBe(0);
-    expect(
-      await page
-        .locator("#" + section)
-        .evaluate((el) => el.getBoundingClientRect().top),
-    ).toBeGreaterThanOrEqual(bounds.bottom - 1);
-  }
-  await page.locator("footer a").last().click();
-  await expect(page.locator("h1")).toBeInViewport();
 });
+for (const locale of ["en", "pt-BR", "es", "fr"]) {
+  test("seven section links in " + locale, async ({ page }, info) => {
+    await page.goto("/" + locale);
+    const mobile = info.project.name === "mobile";
+    const toggle = page.locator("nav button");
+    const links = page.locator("nav a");
+    const ids = [
+      "about",
+      "experience",
+      "work",
+      "stack",
+      "education",
+      "cert",
+      "contact",
+    ];
+    await expect(links).toHaveCount(ids.length);
+    if (mobile) {
+      await expect(links.first()).toBeHidden();
+      await toggle.press("Enter");
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+      await page.keyboard.press("Tab");
+      await expect(links.first()).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(toggle).toBeFocused();
+      await expect(links.first()).toBeHidden();
+    } else {
+      await expect(toggle).toBeHidden();
+      expect(
+        await links.evaluateAll(
+          (nodes) =>
+            new Set(nodes.map((n) => n.getBoundingClientRect().top)).size,
+        ),
+      ).toBe(1);
+    }
+    for (const [index, section] of ids.entries()) {
+      if (mobile) await toggle.click();
+      const link = links.nth(index);
+      await expect(link).toHaveAttribute("href", "#" + section);
+      await expect(page.locator("#" + section + "-title")).toContainText(
+        await link.innerText(),
+      );
+      await link.click();
+      if (mobile) await expect(link).toBeHidden();
+      await expect(page.locator("#" + section)).toBeInViewport();
+      await expect(page).toHaveURL("/" + locale + "#" + section);
+      const header = page.locator("header");
+      await expect(header).toHaveCSS("position", "sticky");
+      const bounds = await header.evaluate((el) =>
+        el.getBoundingClientRect().toJSON(),
+      );
+      expect(bounds.top).toBe(0);
+      expect(
+        await page
+          .locator("#" + section)
+          .evaluate((el) => el.getBoundingClientRect().top),
+      ).toBeGreaterThanOrEqual(bounds.bottom - 1);
+    }
+    await page.locator("footer a").last().click();
+    await expect(page.locator("h1")).toBeInViewport();
+  });
+}
 test("switches languages without horizontal overflow", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator("select option")).toHaveText([

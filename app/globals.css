@@ -19,8 +19,7 @@ body {
   margin: auto;
 }
 header,
-footer,
-nav {
+footer {
   @apply flex items-center justify-between flex-wrap;
   gap: 1rem;
   font-size: 0.92rem;
@@ -35,11 +34,62 @@ header,
 section {
   border-bottom: 1px solid #20201e66;
 }
+header {
+  gap: 0.6rem;
+}
 nav {
-  order: 3;
-  width: 100%;
-  gap: 0.7rem;
-  font-size: 0.85rem;
+  margin-left: auto;
+}
+.menu-toggle {
+  display: grid;
+  place-items: center;
+  border: 0;
+}
+.section-links {
+  position: absolute;
+  inset: 100% 0 auto;
+  background: var(--color-cream);
+  border-block: 1px solid #20201e66;
+  max-height: calc(100dvh - var(--header-height, 8rem));
+  overflow: auto;
+  padding: 0.5rem;
+}
+.menu-toggle[aria-expanded="false"] + .section-links {
+  display: none;
+}
+.section-links a {
+  display: block;
+  padding: 0.7rem 0.5rem;
+}
+.section-links a:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 76rem) {
+  .menu-toggle {
+    display: none;
+  }
+  nav {
+    margin-inline: auto;
+  }
+  nav .section-links,
+  .menu-toggle[aria-expanded="false"] + .section-links {
+    display: flex;
+    position: static;
+    align-items: center;
+    gap: clamp(1.1rem, 1.7vw, 2rem);
+    padding: 0;
+    border: 0;
+    max-height: none;
+    overflow: visible;
+    flex-wrap: wrap;
+  }
+  .section-links a {
+    padding: 0.6rem 0;
+    white-space: nowrap;
+  }
+  .section-links a:focus-visible {
+    outline-offset: 4px;
+  }
 }
 .brand,
 h1,
@@ -153,14 +203,6 @@ label:focus-within {
   }
 }
 @media (min-width: 900px) {
-  nav {
-    order: 0;
-    width: auto;
-    gap: 2.2vw;
-    font-size: 0.95rem;
-    margin-left: auto;
-    margin-right: 3vw;
-  }
   .hero {
     grid-template-columns: 54% 43%;
     gap: 3%;

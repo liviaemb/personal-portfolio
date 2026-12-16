@@ -115,3 +115,56 @@ export function StickyHeader({ children }: { children: React.ReactNode }) {
   }, []);
   return <header ref={ref}>{children}</header>;
 }
+
+export function SectionNavigation({
+  label,
+  links,
+}: {
+  label: string;
+  links: { id: string; label: string }[];
+}) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  return (
+    <nav
+      aria-label={label}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+    >
+      <button
+        ref={toggle}
+        className="menu-toggle"
+        type="button"
+        aria-label={label}
+        aria-expanded={open}
+        aria-controls="section-links"
+        onClick={() => setOpen(!open)}
+      >
+        <svg
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <path d={open ? "M5 5L19 19M5 19L19 5" : "M2 5H22M2 12H22M2 19H22"} />
+        </svg>
+      </button>
+      <div className="section-links" id="section-links">
+        {links.map(({ id, label }) => (
+          <a href={"#" + id} key={id} onClick={() => setOpen(false)}>
+            {label}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}

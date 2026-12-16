@@ -8,7 +8,7 @@ import {
   Stack,
   Certifications,
 } from "../profile-sections";
-import { StickyHeader, Language, Study } from "../controls";
+import { SectionNavigation, StickyHeader, Language, Study } from "../controls";
 import { translate, Props, locales } from "../messages";
 export default async function Home({ params }: Props) {
   const { locale } = await params,
@@ -40,6 +40,7 @@ export default async function Home({ params }: Props) {
       </p>
     ),
   };
+  const ids = Object.keys(sections) as (keyof typeof sections)[];
   const brand = (
     <a className="brand" href="#top">
       LÍVIA MOURA
@@ -52,13 +53,10 @@ export default async function Home({ params }: Props) {
       </a>
       <StickyHeader>
         {brand}
-        <nav>
-          {(["about", "experience", "work", "contact"] as const).map((id) => (
-            <a key={id} href={"#" + id}>
-              {t(id)}
-            </a>
-          ))}
-        </nav>
+        <SectionNavigation
+          label={t("menu")}
+          links={ids.map((id) => ({ id, label: t(id) }))}
+        />
         <Language {...{ locale, locales }} label={t("language")} />
       </StickyHeader>
       <main id="main" tabIndex={-1}>
@@ -76,8 +74,13 @@ export default async function Home({ params }: Props) {
           </div>
           <Study caption={t("figure")} change={t("change")} />
         </div>
-        {(Object.keys(sections) as (keyof typeof sections)[]).map((id, i) => (
-          <section key={id} id={id} aria-labelledby={id + "-title"}>
+        {ids.map((id, i) => (
+          <section
+            tabIndex={-1}
+            key={id}
+            id={id}
+            aria-labelledby={id + "-title"}
+          >
             <h2 id={id + "-title"}>
               <small aria-hidden="true">/ 0{i + 1}</small>
               {t(id)}
