@@ -172,13 +172,39 @@ h2 small {
   line-height: 1.45;
   letter-spacing: -0.03em;
 }
-article {
+.featured-project {
   @apply bg-lavender;
-  padding: 8%;
+  padding: 5%;
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
 }
-article h3 {
-  font-size: clamp(2rem, 6vw, 6rem);
-  margin-bottom: 2rem;
+.featured-project h3 {
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  margin: 0.5rem 0 1rem;
+}
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  grid-column: 1/-1;
+}
+.project-actions .cta {
+  margin: 0;
+}
+@media (min-width: 1000px) {
+  .featured-project {
+    grid-template-columns: 46fr 54fr;
+    min-height: clamp(30rem, 42vw, 38rem);
+    align-content: center;
+    row-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .featured-project p {
+    font-size: clamp(1rem, 1.4vw, 1.35rem);
+    line-height: 1.5;
+  }
 }
 footer {
   padding-bottom: 3rem;

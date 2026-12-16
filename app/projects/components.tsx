@@ -8,6 +8,20 @@ type Project = {
   copy: { summary: string; alt: string; read: string; study: string };
   links: { label: string; href: string }[];
 };
+function ExternalArrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      className="inline-block size-[1em] align-middle"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+    >
+      <path d="M3 13 13 3M3 3h10v10" />
+    </svg>
+  );
+}
 export function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-wine">
@@ -19,7 +33,7 @@ export function ProjectLinks({ project }: { project: Project }) {
           rel="noopener noreferrer"
           href={href}
         >
-          {label} <span aria-hidden>↗</span>
+          {label} <ExternalArrow />
         </a>
       ))}
     </div>
@@ -33,25 +47,29 @@ export function ProjectCard({
   locale: string;
 }) {
   return (
-    <article>
-      <small>{project.copy.study}</small>
-      <h3>{project.name}</h3>
+    <article className="featured-project">
+      <div>
+        <small>{project.copy.study}</small>
+        <h3>{project.name}</h3>
+        <p>{project.copy.summary}</p>
+      </div>
       <Image
         src={project.cover}
         alt={project.copy.alt}
-        sizes="(min-width:900px) 45vw, 80vw"
+        sizes="(min-width:1000px) 26vw, 82vw"
       />
-      <p className="mt-6">{project.copy.summary}</p>
-      <Link
-        className="cta mb-5"
-        target="_blank"
-        rel="noopener noreferrer"
-        href={"/" + locale + project.slug}
-      >
-        {project.copy.read}
-        <span aria-hidden>↗</span>
-      </Link>
-      <ProjectLinks project={project} />
+      <div className="project-actions">
+        <Link
+          className="cta"
+          target="_blank"
+          rel="noopener noreferrer"
+          href={"/" + locale + project.slug}
+        >
+          {project.copy.read}
+          <ExternalArrow />
+        </Link>
+        <ProjectLinks project={project} />
+      </div>
     </article>
   );
 }

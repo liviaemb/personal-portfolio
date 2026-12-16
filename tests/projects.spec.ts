@@ -81,6 +81,24 @@ for (const [locale, status] of Object.entries({
     await expect(page.locator(".hero svg")).toBeVisible();
     await expect(page.locator(".hero button,.hero figcaption")).toHaveCount(0);
     await expect(page.locator("#work article h3")).toHaveText("OURTRIP");
+    await expect(page.locator(".hero svg g")).toHaveAttribute(
+      "transform",
+      "translate(110 110) rotate(-20)",
+    );
+    const featured = page.locator("#work article");
+    const layout = await featured.evaluate((card) => {
+      const text = card.querySelector("p")!.getBoundingClientRect();
+      const image = card.querySelector("img")!.getBoundingClientRect();
+      return {
+        height: card.getBoundingClientRect().height,
+        horizontal: text.right <= image.left,
+        stacked: image.top >= text.bottom,
+      };
+    });
+    if (test.info().project.name === "desktop") {
+      expect(layout.horizontal).toBe(true);
+      expect(layout.height).toBeLessThan(630);
+    } else expect(layout.stacked).toBe(true);
     const cards = page.locator(".upcoming a");
     await expect(cards.locator("h3")).toHaveText([
       "Playwright Automation Framework",
