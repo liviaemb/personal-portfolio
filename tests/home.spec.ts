@@ -145,7 +145,7 @@ for (const [locale, [education, headline, bank, analyst]] of Object.entries(
         "GitHub Actions, Azure DevOps",
         "Cucumber, JUnit, xUnit",
         "GitHub Copilot, Microsoft Copilot, Claude, ChatGPT",
-        "Visual Studio",
+        "Visual Studio, Visual Studio Code, IntelliJ IDEA",
       ]) {
         await expect(technologies).toContainText([tools]);
       }
