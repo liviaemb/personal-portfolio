@@ -1,3 +1,5 @@
+import { ProjectCard } from "../projects/components";
+import { ourtrip } from "../projects/ourtrip";
 import { Metrics } from "../metrics";
 import { personalMetrics } from "../profile";
 import {
@@ -21,12 +23,7 @@ export default async function Home({ params }: Props) {
       </div>
     ),
     experience: <Timeline t={t} locale={locale} />,
-    work: (
-      <article>
-        <h3>OURTRIP</h3>
-        <small>{t("project")}</small>
-      </article>
-    ),
+    work: <ProjectCard project={ourtrip(locale)} locale={locale} />,
     stack: <Stack t={t} />,
     education: <Education t={t} />,
     cert: <Certifications t={t} locale={locale} />,

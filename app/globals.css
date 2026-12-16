@@ -308,3 +308,21 @@ details > div {
     align-items: start;
   }
 }
+.case h1 {
+  font-size: min(18vw, 7.5rem);
+}
+.case section {
+  row-gap: 2.5rem;
+  overflow-wrap: anywhere;
+}
+.case section > * {
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .case h1 {
+    font-size: min(9vw, 7.5rem);
+  }
+  .case .metrics dl {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

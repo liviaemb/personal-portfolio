@@ -25,7 +25,14 @@ export function Language({
         className="normal-case absolute inset-0 w-full opacity-0 cursor-pointer"
         aria-label={label}
         value={locale}
-        onChange={(e) => router.push("/" + e.target.value + location.hash)}
+        onChange={(e) =>
+          router.push(
+            "/" +
+              e.target.value +
+              location.pathname.slice(locale.length + 1) +
+              location.hash,
+          )
+        }
       >
         {locales.map((l) => (
           <option key={l} value={l} lang={l}>
