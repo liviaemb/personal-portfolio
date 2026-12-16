@@ -19,8 +19,7 @@ body {
   margin: auto;
 }
 header,
-footer,
-nav {
+footer {
   @apply flex items-center justify-between flex-wrap;
   gap: 1rem;
   font-size: 0.92rem;
@@ -35,11 +34,62 @@ header,
 section {
   border-bottom: 1px solid #20201e66;
 }
+header {
+  gap: 0.6rem;
+}
 nav {
-  order: 3;
-  width: 100%;
-  gap: 0.7rem;
-  font-size: 0.85rem;
+  margin-left: auto;
+}
+.menu-toggle {
+  display: grid;
+  place-items: center;
+  border: 0;
+}
+.section-links {
+  position: absolute;
+  inset: 100% 0 auto;
+  background: var(--color-cream);
+  border-block: 1px solid #20201e66;
+  max-height: calc(100dvh - var(--header-height, 8rem));
+  overflow: auto;
+  padding: 0.5rem;
+}
+.menu-toggle[aria-expanded="false"] + .section-links {
+  display: none;
+}
+.section-links a {
+  display: block;
+  padding: 0.7rem 0.5rem;
+}
+.section-links a:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 76rem) {
+  .menu-toggle {
+    display: none;
+  }
+  nav {
+    margin-right: clamp(1rem, 1.7vw, 2rem);
+  }
+  nav .section-links,
+  .menu-toggle[aria-expanded="false"] + .section-links {
+    display: flex;
+    position: static;
+    align-items: center;
+    gap: clamp(1.1rem, 1.7vw, 2rem);
+    padding: 0;
+    border: 0;
+    max-height: none;
+    overflow: visible;
+    flex-wrap: wrap;
+  }
+  .section-links a {
+    padding: 0.6rem 0;
+    white-space: nowrap;
+  }
+  .section-links a:focus-visible {
+    outline-offset: 4px;
+  }
 }
 .brand,
 h1,
@@ -122,13 +172,39 @@ h2 small {
   line-height: 1.45;
   letter-spacing: -0.03em;
 }
-article {
+.featured-project {
   @apply bg-lavender;
-  padding: 8%;
+  padding: 5%;
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
 }
-article h3 {
-  font-size: clamp(2rem, 6vw, 6rem);
-  margin-bottom: 2rem;
+.featured-project h3 {
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  margin: 0.5rem 0 1rem;
+}
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  grid-column: 1/-1;
+}
+.project-actions .cta {
+  margin: 0;
+}
+@media (min-width: 1000px) {
+  .featured-project {
+    grid-template-columns: 46fr 54fr;
+    min-height: clamp(30rem, 42vw, 38rem);
+    align-content: center;
+    row-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .featured-project p {
+    font-size: clamp(1rem, 1.4vw, 1.35rem);
+    line-height: 1.5;
+  }
 }
 footer {
   padding-bottom: 3rem;
@@ -153,14 +229,6 @@ label:focus-within {
   }
 }
 @media (min-width: 900px) {
-  nav {
-    order: 0;
-    width: auto;
-    gap: 2.2vw;
-    font-size: 0.95rem;
-    margin-left: auto;
-    margin-right: 3vw;
-  }
   .hero {
     grid-template-columns: 54% 43%;
     gap: 3%;
@@ -307,4 +375,71 @@ details > div {
     flex-direction: column;
     align-items: start;
   }
+}
+.case h1 {
+  font-size: min(18vw, 7.5rem);
+}
+.case section {
+  row-gap: 2.5rem;
+  overflow-wrap: anywhere;
+}
+.case section > * {
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .case h1 {
+    font-size: min(9vw, 7.5rem);
+  }
+  .case .metrics dl {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+html {
+  scroll-padding-top: var(--header-height, 8rem);
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-cream);
+}
+.case section p,
+.case section > dl dd {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.case section > div > p + * {
+  margin-top: 1.5rem;
+}
+.upcoming {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.5vw, 1.5rem);
+  margin-top: clamp(0.6rem, 1.5vw, 1.5rem);
+}
+.upcoming a {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3cqi;
+  font-size: clamp(0.8rem, 2.5cqi, 1.25rem);
+}
+.upcoming h3 {
+  font-size: clamp(1rem, 5.5cqi, 2.75rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.upcoming small {
+  font-size: clamp(0.65rem, 2cqi, 0.8rem);
+  line-height: 1.25;
+}
+.upcoming a:hover {
+  text-decoration: none;
+}
+.upcoming a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
 }

@@ -1,3 +1,6 @@
+import { Beetle } from "../beetle";
+import { ProjectCard, UpcomingGrid } from "../projects/components";
+import { ourtrip } from "../projects/ourtrip";
 import { Metrics } from "../metrics";
 import { personalMetrics } from "../profile";
 import {
@@ -6,7 +9,7 @@ import {
   Stack,
   Certifications,
 } from "../profile-sections";
-import { Language, Study } from "../controls";
+import { SectionNavigation, StickyHeader, Language } from "../controls";
 import { translate, Props, locales } from "../messages";
 export default async function Home({ params }: Props) {
   const { locale } = await params,
@@ -22,10 +25,10 @@ export default async function Home({ params }: Props) {
     ),
     experience: <Timeline t={t} locale={locale} />,
     work: (
-      <article>
-        <h3>OURTRIP</h3>
-        <small>{t("project")}</small>
-      </article>
+      <div className="min-w-0">
+        <ProjectCard project={ourtrip(locale)} locale={locale} />
+        <UpcomingGrid locale={locale} status={t("construction")} />
+      </div>
     ),
     stack: <Stack t={t} />,
     education: <Education t={t} />,
@@ -34,6 +37,8 @@ export default async function Home({ params }: Props) {
       <p>
         <a
           className="underline underline-offset-4 text-wine"
+          target="_blank"
+          rel="noopener noreferrer"
           href="https://www.linkedin.com/in/liviaemb/"
         >
           {t("linkedin")} ↗
@@ -41,6 +46,7 @@ export default async function Home({ params }: Props) {
       </p>
     ),
   };
+  const ids = Object.keys(sections) as (keyof typeof sections)[];
   const brand = (
     <a className="brand" href="#top">
       LÍVIA MOURA
@@ -51,17 +57,14 @@ export default async function Home({ params }: Props) {
       <a href="#main" className="sr-only focus:not-sr-only">
         {t("skip")}
       </a>
-      <header>
+      <StickyHeader>
         {brand}
-        <nav>
-          {(["about", "experience", "work", "contact"] as const).map((id) => (
-            <a key={id} href={"#" + id}>
-              {t(id)}
-            </a>
-          ))}
-        </nav>
+        <SectionNavigation
+          label={t("menu")}
+          links={ids.map((id) => ({ id, label: t(id) }))}
+        />
         <Language {...{ locale, locales }} label={t("language")} />
-      </header>
+      </StickyHeader>
       <main id="main" tabIndex={-1}>
         <div className="hero">
           <div>
@@ -75,10 +78,15 @@ export default async function Home({ params }: Props) {
               {t("cta")} <span aria-hidden="true">↓</span>
             </a>
           </div>
-          <Study caption={t("figure")} change={t("change")} />
+          <Beetle />
         </div>
-        {(Object.keys(sections) as (keyof typeof sections)[]).map((id, i) => (
-          <section key={id} id={id} aria-labelledby={id + "-title"}>
+        {ids.map((id, i) => (
+          <section
+            tabIndex={-1}
+            key={id}
+            id={id}
+            aria-labelledby={id + "-title"}
+          >
             <h2 id={id + "-title"}>
               <small aria-hidden="true">/ 0{i + 1}</small>
               {t(id)}

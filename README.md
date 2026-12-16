@@ -6,7 +6,7 @@ Static-first portfolio built with Next.js App Router, TypeScript, Tailwind CSS a
 
 Use Node.js 24 and npm. Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
 
-Edit translated content in `app/messages.ts` and theme tokens in `app/globals.css`. Before publishing, set SITE_URL to the verified public origin at build time for canonical and hreflang links (defaults to http://localhost:3000). The OURTRIP case study is still a placeholder.
+Edit translated content in `app/messages.ts` and theme tokens in `app/globals.css`. Before publishing, set SITE_URL to the verified public origin at build time for canonical and hreflang links (defaults to http://localhost:3000). The localized /[locale]/projects/ourtrip case study uses Chromium captures from [the public demo](https://github.com/liviaemb/ourtrip-demo/tree/b0c758edec7dd9b5d7897acd80953d51b7a45b0f/docs). Retain the artwork terms in docs/assets.md there and public/ourtrip/lucide-license.txt when reusing them.
 
 ## Validation
 

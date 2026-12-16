@@ -31,7 +31,7 @@ export const stack = [
   ["database", "MongoDB, DBeaver"],
   ["frameworks", "Cucumber, JUnit, xUnit"],
   ["cloud", "Microsoft Azure, Azure API Management, Layer7"],
-  ["development", "Visual Studio"],
+  ["development", "Visual Studio, Visual Studio Code, IntelliJ IDEA"],
   ["ai", "GitHub Copilot, Microsoft Copilot, Claude, ChatGPT"],
 ] as const;
 export const education = ["mba", "systems", "nursing", "exchange"] as const;
