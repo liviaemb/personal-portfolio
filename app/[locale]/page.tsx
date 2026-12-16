@@ -1,4 +1,5 @@
-import { ProjectCard } from "../projects/components";
+import { Beetle } from "../beetle";
+import { ProjectCard, UpcomingGrid } from "../projects/components";
 import { ourtrip } from "../projects/ourtrip";
 import { Metrics } from "../metrics";
 import { personalMetrics } from "../profile";
@@ -8,7 +9,7 @@ import {
   Stack,
   Certifications,
 } from "../profile-sections";
-import { SectionNavigation, StickyHeader, Language, Study } from "../controls";
+import { SectionNavigation, StickyHeader, Language } from "../controls";
 import { translate, Props, locales } from "../messages";
 export default async function Home({ params }: Props) {
   const { locale } = await params,
@@ -23,7 +24,12 @@ export default async function Home({ params }: Props) {
       </div>
     ),
     experience: <Timeline t={t} locale={locale} />,
-    work: <ProjectCard project={ourtrip(locale)} locale={locale} />,
+    work: (
+      <div className="min-w-0">
+        <ProjectCard project={ourtrip(locale)} locale={locale} />
+        <UpcomingGrid locale={locale} status={t("construction")} />
+      </div>
+    ),
     stack: <Stack t={t} />,
     education: <Education t={t} />,
     cert: <Certifications t={t} locale={locale} />,
@@ -72,7 +78,7 @@ export default async function Home({ params }: Props) {
               {t("cta")} <span aria-hidden="true">↓</span>
             </a>
           </div>
-          <Study caption={t("figure")} change={t("change")} />
+          <Beetle />
         </div>
         {ids.map((id, i) => (
           <section

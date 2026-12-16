@@ -64,8 +64,7 @@ const en = {
   cta: "View selected work",
   stack: "Tech Stack",
   cert: "Certifications",
-  figure: "Study in motion",
-  change: "Change graphic",
+  construction: "Under construction",
 };
 const messages: Record<string, typeof en> = {
   en,
@@ -133,8 +132,7 @@ const messages: Record<string, typeof en> = {
     cta: "Ver projetos selecionados",
     stack: "Tecnologias",
     cert: "Certificações",
-    figure: "Estudo em movimento",
-    change: "Alterar gráfico",
+    construction: "Em construção",
   },
   es: {
     about: "Sobre mí",
@@ -200,8 +198,7 @@ const messages: Record<string, typeof en> = {
     cta: "Ver proyectos destacados",
     stack: "Tecnologías",
     cert: "Certificaciones",
-    figure: "Estudio en movimiento",
-    change: "Cambiar gráfico",
+    construction: "En construcción",
   },
   fr: {
     about: "À propos",
@@ -267,8 +264,7 @@ const messages: Record<string, typeof en> = {
     cta: "Voir les projets choisis",
     stack: "Technologies",
     cert: "Certifications",
-    figure: "Étude en mouvement",
-    change: "Changer de graphique",
+    construction: "En construction",
   },
 };
 export const locales = Object.keys(messages);

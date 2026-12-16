@@ -69,7 +69,7 @@ nav {
     display: none;
   }
   nav {
-    margin-inline: auto;
+    margin-right: clamp(1rem, 1.7vw, 2rem);
   }
   nav .section-links,
   .menu-toggle[aria-expanded="false"] + .section-links {
@@ -385,4 +385,35 @@ header {
 }
 .case section > div > p + * {
   margin-top: 1.5rem;
+}
+.upcoming {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.5vw, 1.5rem);
+  margin-top: clamp(0.6rem, 1.5vw, 1.5rem);
+}
+.upcoming a {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3cqi;
+  font-size: clamp(0.8rem, 2.5cqi, 1.25rem);
+}
+.upcoming h3 {
+  font-size: clamp(1rem, 5.5cqi, 2.75rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.upcoming small {
+  font-size: clamp(0.65rem, 2cqi, 0.8rem);
+  line-height: 1.25;
+}
+.upcoming a:hover {
+  text-decoration: none;
+}
+.upcoming a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
 }

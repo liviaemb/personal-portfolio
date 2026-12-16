@@ -1,3 +1,4 @@
+import { upcoming } from "./upcoming";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 type Project = {
@@ -71,5 +72,34 @@ export function Chapter({
       </h2>
       {children}
     </section>
+  );
+}
+
+export function UpcomingGrid({
+  locale,
+  status,
+}: {
+  locale: string;
+  status: string;
+}) {
+  return (
+    <div className="upcoming">
+      {upcoming.map(({ slug, title, theme }, i) => (
+        <Link
+          key={slug}
+          href={`/${locale}/projects/${slug}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={theme}
+        >
+          <span aria-hidden="true" className="flex justify-between font-mono">
+            / 0{i + 2}
+            <span>↗</span>
+          </span>
+          <h3 lang="en">{title}</h3>
+          <small>{status}</small>
+        </Link>
+      ))}
+    </div>
   );
 }

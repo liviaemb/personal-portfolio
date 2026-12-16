@@ -69,3 +69,49 @@ test("localized project journey and public references", async ({
   await expect(page).toHaveURL("/en#work");
   await expect(page.locator("#work")).toBeInViewport();
 });
+
+for (const [locale, status] of Object.entries({
+  en: "Under construction",
+  "pt-BR": "Em construção",
+  es: "En construcción",
+  fr: "En construction",
+})) {
+  test("upcoming project grid in " + locale, async ({ page }) => {
+    await page.goto("/" + locale + "#work");
+    await expect(page.locator(".hero svg")).toBeVisible();
+    await expect(page.locator(".hero button,.hero figcaption")).toHaveCount(0);
+    await expect(page.locator("#work article h3")).toHaveText("OURTRIP");
+    const cards = page.locator(".upcoming a");
+    await expect(cards.locator("h3")).toHaveText([
+      "Playwright Automation Framework",
+      "REST Assured API Testing",
+      "Performance Testing Lab",
+      "AI-Powered Testing",
+    ]);
+    const boxes = await cards.evaluateAll((nodes) =>
+      nodes.map((n) => n.getBoundingClientRect().toJSON()),
+    );
+    expect(boxes[0].top).toBe(boxes[1].top);
+    expect(boxes[2].top).toBeGreaterThan(boxes[0].top);
+    for (const [i, card] of (await cards.all()).entries()) {
+      expect(Math.abs(boxes[i].width - boxes[i].height)).toBeLessThan(1);
+      await expect(card.locator("small")).toHaveText(status);
+      await expect(card).toHaveAttribute("target", "_blank");
+      await expect(card).toHaveAttribute("rel", "noopener noreferrer");
+      const popup = page.waitForEvent("popup");
+      await card.click();
+      const tab = await popup;
+      await expect(tab.locator("html")).toHaveAttribute("lang", locale);
+      await expect(tab.locator("h1")).toHaveText(
+        await card.locator("h3").innerText(),
+      );
+      await expect(tab.locator("small")).toHaveText(status);
+      await expect(tab.locator("main a")).toHaveAttribute(
+        "href",
+        "/" + locale + "#work",
+      );
+      await tab.close();
+      await expect(page).toHaveURL("/" + locale + "#work");
+    }
+  });
+}
