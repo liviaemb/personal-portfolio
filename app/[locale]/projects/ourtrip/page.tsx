@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Language } from "../../../controls";
+import { StickyHeader, Language } from "../../../controls";
 import { translate, locales, type Props } from "../../../messages";
 import { Metrics } from "../../../metrics";
 import { ourtrip, slug, modules, examples } from "../../../projects/ourtrip";
@@ -31,12 +31,12 @@ export default async function CaseStudy({ params }: Props) {
       <a href="#main" className="sr-only focus:not-sr-only">
         {t("skip")}
       </a>
-      <header>
+      <StickyHeader>
         <a className="brand" href={"/" + locale}>
           LÍVIA MOURA
         </a>
         <Language locale={locale} locales={locales} label={t("language")} />
-      </header>
+      </StickyHeader>
       <main id="main" tabIndex={-1}>
         <div className="pt-6 text-sm font-bold">{back}</div>
         <div className="hero">
@@ -79,7 +79,7 @@ export default async function CaseStudy({ params }: Props) {
           </div>
         </Chapter>
         <Chapter number={2} title={copy.architecture}>
-          <p className="intro">{copy.design}</p>
+          <p>{copy.design}</p>
         </Chapter>
         <Chapter number={3} title={copy.privacy}>
           <p>{copy.storage}</p>
@@ -103,7 +103,7 @@ export default async function CaseStudy({ params }: Props) {
         </Chapter>
         <Chapter number={6} title="CI/CD">
           <div>
-            <p className="mb-5">{copy.ci}</p>
+            <p>{copy.ci}</p>
             <ProjectLinks project={project} />
           </div>
         </Chapter>

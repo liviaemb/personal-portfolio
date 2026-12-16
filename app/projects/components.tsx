@@ -11,7 +11,13 @@ export function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-wine">
       {project.links.map(({ label, href }) => (
-        <a className="underline underline-offset-4 py-2" key={href} href={href}>
+        <a
+          className="underline underline-offset-4 py-2"
+          key={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          href={href}
+        >
           {label} <span aria-hidden>↗</span>
         </a>
       ))}
@@ -35,9 +41,14 @@ export function ProjectCard({
         sizes="(min-width:900px) 45vw, 80vw"
       />
       <p className="mt-6">{project.copy.summary}</p>
-      <Link className="cta mb-5" href={"/" + locale + project.slug}>
+      <Link
+        className="cta mb-5"
+        target="_blank"
+        rel="noopener noreferrer"
+        href={"/" + locale + project.slug}
+      >
         {project.copy.read}
-        <span aria-hidden>→</span>
+        <span aria-hidden>↗</span>
       </Link>
       <ProjectLinks project={project} />
     </article>

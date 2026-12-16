@@ -326,3 +326,21 @@ details > div {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
+
+html {
+  scroll-padding-top: var(--header-height, 8rem);
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-cream);
+}
+.case section p,
+.case section > dl dd {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.case section > div > p + * {
+  margin-top: 1.5rem;
+}

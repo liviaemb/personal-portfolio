@@ -11,6 +11,18 @@ test("English default, keyboard skip link and section navigation", async ({
   for (const section of ["about", "work", "experience", "contact"]) {
     await page.locator(`nav a[href="#${section}"]`).click();
     await expect(page.locator("#" + section)).toBeInViewport();
+    await expect(page).toHaveURL("/en#" + section);
+    const header = page.locator("header");
+    await expect(header).toHaveCSS("position", "sticky");
+    const bounds = await header.evaluate((el) =>
+      el.getBoundingClientRect().toJSON(),
+    );
+    expect(bounds.top).toBe(0);
+    expect(
+      await page
+        .locator("#" + section)
+        .evaluate((el) => el.getBoundingClientRect().top),
+    ).toBeGreaterThanOrEqual(bounds.bottom - 1);
   }
   await page.locator("footer a").last().click();
   await expect(page.locator("h1")).toBeInViewport();

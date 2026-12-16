@@ -1,8 +1,22 @@
 import { test, expect } from "@playwright/test";
 
-test("localized project journey and public references", async ({ page }) => {
-  await page.goto("/en#work");
-  await page.getByRole("link", { name: "Read case study" }).click();
+test("localized project journey and public references", async ({
+  page: home,
+}) => {
+  await home.goto("/en#work");
+  const study = home.getByRole("link", { name: "Read case study" });
+  for (const link of [
+    study,
+    ...(await home.locator('a[href^="https://"]').all()),
+  ]) {
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  const popup = home.waitForEvent("popup");
+  await study.click();
+  const page = await popup;
+  await expect(home).toHaveURL("/en#work");
+
   const slug = "/projects/ourtrip";
   await expect(page.locator("h1")).toHaveText("OURTRIP");
   await expect(page.locator(".metrics dd")).toHaveText([
@@ -34,6 +48,17 @@ test("localized project journey and public references", async ({ page }) => {
     ]) {
       await expect(page.locator('.hero a[href="' + url + '"]')).toBeVisible();
     }
+    for (const link of await page.locator('a[href^="https://"]').all()) {
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    await page.locator("footer").scrollIntoViewIfNeeded();
+    await expect(page.locator("header")).toHaveCSS("position", "sticky");
+    expect(
+      await page
+        .locator("header")
+        .evaluate((el) => el.getBoundingClientRect().top),
+    ).toBe(0);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

@@ -95,7 +95,12 @@ export function Certifications({ t, locale }: Props) {
           </small>
           <h3 lang="en">{name}</h3>
           {verificationUrl && (
-            <a className="underline" href={verificationUrl}>
+            <a
+              className="underline"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={verificationUrl}
+            >
               {t("verify")} — {name}
             </a>
           )}

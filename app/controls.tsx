@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 const languageNames: Record<string, string> = {
   en: "English",
   "pt-BR": "Português (Brasil)",
@@ -96,4 +96,22 @@ export function Study({
       </figcaption>
     </figure>
   );
+}
+
+export function StickyHeader({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const header = ref.current!;
+    const style = document.documentElement.style;
+    const measure = () =>
+      style.setProperty("--header-height", header.offsetHeight + "px");
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      style.removeProperty("--header-height");
+    };
+  }, []);
+  return <header ref={ref}>{children}</header>;
 }

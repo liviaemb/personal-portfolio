@@ -8,7 +8,7 @@ import {
   Stack,
   Certifications,
 } from "../profile-sections";
-import { Language, Study } from "../controls";
+import { StickyHeader, Language, Study } from "../controls";
 import { translate, Props, locales } from "../messages";
 export default async function Home({ params }: Props) {
   const { locale } = await params,
@@ -31,6 +31,8 @@ export default async function Home({ params }: Props) {
       <p>
         <a
           className="underline underline-offset-4 text-wine"
+          target="_blank"
+          rel="noopener noreferrer"
           href="https://www.linkedin.com/in/liviaemb/"
         >
           {t("linkedin")} ↗
@@ -48,7 +50,7 @@ export default async function Home({ params }: Props) {
       <a href="#main" className="sr-only focus:not-sr-only">
         {t("skip")}
       </a>
-      <header>
+      <StickyHeader>
         {brand}
         <nav>
           {(["about", "experience", "work", "contact"] as const).map((id) => (
@@ -58,7 +60,7 @@ export default async function Home({ params }: Props) {
           ))}
         </nav>
         <Language {...{ locale, locales }} label={t("language")} />
-      </header>
+      </StickyHeader>
       <main id="main" tabIndex={-1}>
         <div className="hero">
           <div>
