@@ -1,4 +1,5 @@
 import { Beetle } from "../beetle";
+import { Contact } from "../contact";
 import { ProjectCard, UpcomingGrid } from "../projects/components";
 import { ourtrip } from "../projects/ourtrip";
 import { Metrics } from "../metrics";
@@ -34,16 +35,12 @@ export default async function Home({ params }: Props) {
     education: <Education t={t} />,
     cert: <Certifications t={t} locale={locale} />,
     contact: (
-      <p>
-        <a
-          className="underline underline-offset-4 text-wine"
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://www.linkedin.com/in/liviaemb/"
-        >
-          {t("linkedin")} ↗
-        </a>
-      </p>
+      <Contact
+        headline={t("contactHeadline")}
+        intro={t("contactIntro")}
+        linkedin={t("contactLinkedin")}
+        github={t("contactGithub")}
+      />
     ),
   };
   const ids = Object.keys(sections) as (keyof typeof sections)[];
@@ -107,7 +104,9 @@ export default async function Home({ params }: Props) {
       </main>
       <footer>
         {brand}
-        <a href="#top">{t("top")} ↑</a>
+        <a href="#top">
+          {t("top")} <span aria-hidden="true">↑</span>
+        </a>
       </footer>
     </div>
   );
