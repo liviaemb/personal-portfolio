@@ -146,15 +146,13 @@ for (const [locale, [education, headline, bank, analyst]] of Object.entries(
       ]) {
         await expect(technologies).toContainText([tools]);
       }
-      await expect(page.locator("#experience h4")).toContainText("Bradesco");
+      await expect(page.locator("#experience details summary")).toContainText([/Bradesco/, /Bradesco/, /Hospital Albert Einstein/, /CNH Industrial/, /UnitedHealth Group \/ Amil/, /Azul Airlines/]);
       await expect(page.locator("#cert")).toContainText("CTFL v4");
       await expect(page.locator("#cert")).toContainText("AI-900");
       const entries = page.locator("#experience details");
-      await expect(entries).toHaveCount(5);
-      await expect(entries.first().locator("summary")).toContainText(
-        "Bradesco",
-      );
-      await expect(entries.first().locator("p")).toContainText(bank);
+      await expect(entries).toHaveCount(6);
+      await expect(entries.first().locator("summary")).toContainText("Bradesco");
+      await expect(entries.nth(1).locator("p")).toContainText(bank);
       await entries.first().locator("summary").focus();
       for (const entry of await entries.all()) {
         const summary = entry.locator("summary");
@@ -166,7 +164,7 @@ for (const [locale, [education, headline, bank, analyst]] of Object.entries(
         expect(description.replace("Layer7", "")).not.toMatch(/[0-9%]/);
         await page.keyboard.press("Tab");
       }
-      await expect(entries.nth(1)).toContainText("Microsoft Visual Studio");
+      await expect(entries.nth(2)).toContainText("Microsoft Visual Studio");
       const skills = page.locator("#experience p + div:visible");
       await expect(skills).toHaveText([
         /^REST Assured, Playwright,/,
@@ -177,7 +175,7 @@ for (const [locale, [education, headline, bank, analyst]] of Object.entries(
         /^Selenium, C#, Playwright, TypeScript,/,
       ]);
       await expect(page.locator("#experience strong")).toHaveCount(0);
-      await expect(page.locator("details[open]")).toHaveCount(5);
+      await expect(page.locator("details[open]")).toHaveCount(6);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
