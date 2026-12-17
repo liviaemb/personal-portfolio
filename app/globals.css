@@ -443,3 +443,63 @@ header {
   text-decoration: underline;
   text-underline-offset: 0.12em;
 }
+
+
+/* Contact — editorial, direct channels only */
+.contact-panel {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  background: var(--color-wine);
+  color: var(--color-cream);
+  padding: clamp(1.5rem, 4vw, 4rem);
+}
+.contact-copy {
+  max-width: 46rem;
+}
+.contact-copy h3 {
+  font-size: clamp(2.2rem, 4.7vw, 4.75rem);
+  margin-bottom: 0.75rem;
+  line-height: 1.1;
+}
+.contact-copy p {
+  max-width: 44rem;
+}
+.contact-links {
+  display: grid;
+  gap: 0.8rem;
+}
+.contact-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.25rem;
+  padding: 1rem 1.25rem;
+  color: var(--color-ink);
+  font: 600 clamp(1rem, 1.4vw, 1.35rem)/1.3 var(--font-display);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-link span:last-child {
+  font-size: 1.5rem;
+}
+.contact-linkedin {
+  background: var(--color-lime);
+}
+.contact-github {
+  background: var(--color-lavender);
+}
+.contact-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.contact-link:focus-visible {
+  outline: 3px solid var(--color-cream);
+  outline-offset: 4px;
+}
+@media (min-width: 650px) {
+  .contact-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
