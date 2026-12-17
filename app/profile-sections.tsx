@@ -48,13 +48,17 @@ export function Timeline({ locale, t }: Props) {
               </details>
             ))
           ) : (
-            <>
-              <h4 className="font-bold">{t("currentClient")}: Bradesco</h4>
-              <p>
-                {t("lead")} {t("mentor")}
-              </p>
-              <Skills tools={job.tools} />
-            </>
+            <details>
+              <summary>
+                <span>{t("currentClient")}: Bradesco</span>
+              </summary>
+              <div>
+                <p>
+                  {t("lead")} {t("mentor")}
+                </p>
+                <Skills tools={job.tools} />
+              </div>
+            </details>
           )}
         </li>
       ))}
