@@ -33,6 +33,7 @@ test("localized project journey and public references", async ({
     fr: "Étude de cas",
     en: "Case study",
   })) {
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.getByRole("combobox").selectOption(locale);
     await expect(page).toHaveURL("/" + locale + slug);
     await expect(page).toHaveTitle("OURTRIP · " + title + " — LÍVIA MOURA");

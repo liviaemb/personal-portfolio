@@ -14,12 +14,12 @@ const en = {
   headline: "Background & expertise.",
   bio: "I’m Lívia Moura, a Senior QA Engineer based in Brazil, with over five years of experience in software quality, test automation and quality engineering.",
   approach:
-    "With an academic background in Nursing, Systems Analysis and Development, and an MBA in Project Management, I bring a multidisciplinary perspective to technology, combining analytical thinking, technical expertise and a human-centered approach.",
+    "I studied nursing and systems analysis and development, and earned an MBA in project management. That background shapes how I test software, from analyzing technical risks to understanding what people need from a product.",
   domains:
-    "My experience spans financial services, healthcare, aviation and conversational AI, building quality strategies for complex digital products.",
+    "I develop quality strategies for complex digital products in financial services, healthcare, aviation and conversational AI.",
   numbers: "Engineering in Numbers",
   years: "years of experience",
-  industries: "industry domains",
+  industries: "industries",
   degrees: "academic qualifications",
   lead: "I lead the QA team and define the quality strategy. I automate API and UI tests, run performance and regression tests and set up checks in continuous integration pipelines.",
   mentor: "I also conduct technical interviews and mentor QA engineers.",
@@ -38,7 +38,7 @@ const en = {
   migrationSkills:
     "QA Leadership, API Testing, Postman, Layer7, Azure API Management",
   aviationSkills: "Selenium, C#, Playwright, TypeScript, Chatbot Testing",
-  crm: "I worked on a conversational AI chatbot for WhatsApp and its CRM integration for operations in Latin America.",
+  crm: "I worked on a WhatsApp chatbot powered by conversational AI and its integration with the CRM system for Latin American operations.",
   migration:
     "I led QA for an API management migration involving Layer7 and Azure API Management.",
   aviation:
@@ -54,12 +54,12 @@ const en = {
   mba: "MBA in Project Management",
   systems: "Degree in Systems Analysis and Development",
   nursing: "Bachelor’s Degree in Nursing",
-  exchange: "High school international exchange — Canada",
+  exchange: "High school exchange program in Canada",
   verify: "Verify credential",
   present: "Present",
   performance: "Performance",
   management: "Test Management",
-  linkedin: "Find me on LinkedIn",
+  linkedin: "Contact me on LinkedIn",
   focus: "Test Automation & Technology",
   cta: "View selected work",
   stack: "Tech Stack",
@@ -81,14 +81,14 @@ const messages: Record<string, typeof en> = {
     headline: "Formação e experiência.",
     bio: "Sou Lívia Moura, engenheira de QA sênior no Brasil. Trabalho há mais de cinco anos com qualidade de software, automação de testes e engenharia da qualidade.",
     approach:
-      "Minha formação em Enfermagem e em Análise e Desenvolvimento de Sistemas, junto ao MBA em Gestão de Projetos, me ajuda a combinar análise técnica e atenção às necessidades de quem usa o produto.",
+      "Minha formação em Enfermagem e em Análise e Desenvolvimento de Sistemas, aliada ao MBA em Gestão de Projetos, me ajuda a conciliar o rigor técnico com as necessidades de quem usa o produto.",
     domains:
       "Desenvolvo estratégias de qualidade para produtos digitais complexos em serviços financeiros, saúde, aviação e IA conversacional.",
     numbers: "Engenharia em números",
     years: "anos de experiência",
     industries: "áreas de atuação",
     degrees: "formações acadêmicas",
-    lead: "Lidero a equipe de QA e defino a estratégia de qualidade. Automatizo testes de API e de interface, executo testes de desempenho e regressão e configuro verificações na integração contínua.",
+    lead: "Lidero a equipe de QA e defino a estratégia de qualidade. Automatizo testes de API e de interface, executo testes de desempenho e de regressão e configuro verificações nos pipelines de integração contínua.",
     mentor:
       "Também conduzo entrevistas técnicas e faço mentoria de profissionais de QA.",
     analyst: "Analista de QA",
@@ -108,7 +108,7 @@ const messages: Record<string, typeof en> = {
     aviationSkills: "Selenium, C#, Playwright, TypeScript, Testes de chatbot",
     crm: "Trabalhei em um chatbot de IA conversacional para WhatsApp e na integração com o CRM para as operações na América Latina.",
     migration:
-      "Liderei a equipe de QA na migração da gestão de APIs envolvendo Layer7 e Azure API Management.",
+      "Liderei a equipe de QA em uma migração de plataformas de gerenciamento de APIs que envolveu o Layer7 e o Azure API Management.",
     aviation:
       "Testei produtos digitais e IA conversacional. Automatizei testes com Selenium em C# e Playwright em TypeScript.",
     automation: "Automação de testes",
@@ -122,7 +122,7 @@ const messages: Record<string, typeof en> = {
     mba: "MBA em Gestão de Projetos",
     systems: "Graduação em Análise e Desenvolvimento de Sistemas",
     nursing: "Bacharelado em Enfermagem",
-    exchange: "Intercâmbio no ensino médio — Canadá",
+    exchange: "Intercâmbio no Canadá durante o ensino médio",
     verify: "Verificar credencial",
     present: "Atual",
     performance: "Desempenho",
@@ -147,14 +147,14 @@ const messages: Record<string, typeof en> = {
     headline: "Formación y experiencia.",
     bio: "Soy Lívia Moura, ingeniera sénior de QA en Brasil. Llevo más de cinco años trabajando en calidad de software, automatización de pruebas e ingeniería de calidad.",
     approach:
-      "Mi formación en Enfermería y en Análisis y Desarrollo de Sistemas, junto con un MBA en Gestión de Proyectos, me permite combinar el análisis técnico con la atención a las necesidades de las personas.",
+      "Mi formación en Enfermería y en Análisis y Desarrollo de Sistemas, junto con un MBA en Gestión de Proyectos, me permite combinar el rigor técnico con la atención a las necesidades de quienes usan el producto.",
     domains:
       "Diseño estrategias de calidad para productos digitales complejos en servicios financieros, salud, aviación e IA conversacional.",
     numbers: "Ingeniería en cifras",
     years: "años de experiencia",
     industries: "ámbitos de actividad",
     degrees: "títulos académicos",
-    lead: "Lidero el equipo de QA y defino la estrategia de calidad. Automatizo pruebas de API e interfaz, realizo pruebas de rendimiento y regresión e incorporo las pruebas a la integración continua.",
+    lead: "Dirijo el equipo de QA y defino la estrategia de calidad. Automatizo pruebas de API y de interfaz, realizo pruebas de rendimiento y de regresión y configuro controles en los procesos de integración continua.",
     mentor:
       "También realizo entrevistas técnicas y acompaño a profesionales de QA como mentora.",
     analyst: "Analista de QA",
@@ -174,7 +174,7 @@ const messages: Record<string, typeof en> = {
     aviationSkills: "Selenium, C#, Playwright, TypeScript, Pruebas de chatbot",
     crm: "Trabajé en un chatbot de IA conversacional para WhatsApp y en su integración con el CRM para las operaciones en América Latina.",
     migration:
-      "Lideré el equipo de QA durante una migración de gestión de API con Layer7 y Azure API Management.",
+      "Lideré el equipo de QA en una migración de plataformas de gestión de API en la que se utilizaron Layer7 y Azure API Management.",
     aviation:
       "Probé productos digitales e IA conversacional. Automaticé pruebas con Selenium en C# y Playwright en TypeScript.",
     automation: "Automatización de pruebas",
@@ -188,12 +188,12 @@ const messages: Record<string, typeof en> = {
     mba: "MBA en Gestión de Proyectos",
     systems: "Título en Análisis y Desarrollo de Sistemas",
     nursing: "Grado en Enfermería",
-    exchange: "Intercambio escolar de secundaria — Canadá",
+    exchange: "Intercambio en Canadá durante la secundaria",
     verify: "Verificar credencial",
     present: "Actualidad",
     performance: "Rendimiento",
     management: "Gestión de pruebas",
-    linkedin: "Contáctame en LinkedIn",
+    linkedin: "Contáctame por LinkedIn",
     focus: "Automatización de pruebas y tecnología",
     cta: "Ver proyectos destacados",
     stack: "Tecnologías",
@@ -220,7 +220,7 @@ const messages: Record<string, typeof en> = {
     years: "ans d’expérience",
     industries: "domaines d’activité",
     degrees: "diplômes",
-    lead: "Je pilote l’équipe QA et définis la stratégie qualité. J’automatise les tests d’API et d’interface, réalise des tests de performance et de régression et intègre les tests à la chaîne d’intégration continue.",
+    lead: "Je dirige l’équipe QA et définis la stratégie qualité. J’automatise les tests d’API et d’interface, réalise des tests de performance et de non-régression et configure les contrôles dans les pipelines d’intégration continue.",
     mentor:
       "Je mène aussi des entretiens techniques et accompagne les ingénieurs QA dans leur progression.",
     analyst: "Analyste QA",
@@ -232,15 +232,15 @@ const messages: Record<string, typeof en> = {
     bankSkills:
       "REST Assured, Java, GitHub Actions, Jira, Bruno, MongoDB, DBeaver, Mainframe",
     hospitalSkills:
-      "Visual Studio, Automatisation des tests, Tests fonctionnels, Tests de régression, Systèmes de santé, Systèmes financiers",
+      "Visual Studio, Automatisation des tests, Tests fonctionnels, Tests de non-régression, Systèmes de santé, Systèmes financiers",
     crmSkills:
       "Microsoft Power Virtual Agents, IA conversationnelle, CRM, Tests d’intégration",
     migrationSkills:
       "Pilotage de la QA, Tests d’API, Postman, Layer7, Azure API Management",
     aviationSkills: "Selenium, C#, Playwright, TypeScript, Tests de chatbot",
-    crm: "J’ai travaillé sur un agent conversationnel utilisant l’IA sur WhatsApp et sur son intégration au CRM pour les activités en Amérique latine.",
+    crm: "J’ai travaillé sur un agent conversationnel pour WhatsApp fondé sur l’IA et sur son intégration au CRM pour les activités en Amérique latine.",
     migration:
-      "J’ai piloté les tests lors d’une migration de la gestion des API impliquant Layer7 et Azure API Management.",
+      "J’ai piloté les activités QA lors d’une migration de plateformes de gestion d’API faisant intervenir Layer7 et Azure API Management.",
     aviation:
       "J’ai testé des produits numériques et des solutions d’IA conversationnelle. J’ai automatisé les tests avec Selenium en C# et Playwright en TypeScript.",
     automation: "Automatisation des tests",
@@ -254,7 +254,7 @@ const messages: Record<string, typeof en> = {
     mba: "MBA en gestion de projet",
     systems: "Diplôme en analyse et développement de systèmes",
     nursing: "Licence en sciences infirmières",
-    exchange: "Échange scolaire au lycée — Canada",
+    exchange: "Échange scolaire au Canada pendant le lycée",
     verify: "Vérifier le certificat",
     present: "Aujourd’hui",
     performance: "Performance",

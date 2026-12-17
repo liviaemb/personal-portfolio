@@ -48,7 +48,7 @@ export default async function UpcomingPage({ params }: Props) {
       </StickyHeader>
       <main id="main" tabIndex={-1} className="py-8">
         <a className="text-sm font-bold" href={"/" + locale + "#work"}>
-          ← {t("work")}
+          <span aria-hidden="true">←</span> {t("work")}
         </a>
         <div className={project.theme + " mt-8 p-[6%]"}>
           <small>{t("construction")}</small>

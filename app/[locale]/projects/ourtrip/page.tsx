@@ -25,7 +25,11 @@ export default async function CaseStudy({ params }: Props) {
   const t = translate(locale),
     project = ourtrip(locale),
     { copy } = project;
-  const back = <a href={"/" + locale + "#work"}>← {t("work")}</a>;
+  const back = (
+    <a href={"/" + locale + "#work"}>
+      <span aria-hidden="true">←</span> {t("work")}
+    </a>
+  );
   return (
     <div id="top" className="case">
       <a href="#main" className="sr-only focus:not-sr-only">
@@ -110,7 +114,9 @@ export default async function CaseStudy({ params }: Props) {
       </main>
       <footer>
         {back}
-        <a href="#top">{t("top")} ↑</a>
+        <a href="#top">
+          {t("top")} <span aria-hidden="true">↑</span>
+        </a>
       </footer>
     </div>
   );

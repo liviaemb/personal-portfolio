@@ -8,6 +8,31 @@ const languageNames: Record<string, string> = {
   fr: "Français",
 };
 
+// A reader may have scrolled away from the last navigation link.
+function currentFragment() {
+  const headerBottom =
+    document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) {
+    const { top, bottom } = target.getBoundingClientRect();
+    if (
+      top < innerHeight &&
+      bottom > headerBottom &&
+      (top >= 0 || target.matches("section"))
+    )
+      return location.hash;
+  }
+
+  // Use the section just below the sticky header, allowing for pixel rounding.
+  const sections = Array.from(document.querySelectorAll("main > section"));
+  const visible = sections.find((section) => {
+    const { top, bottom } = section.getBoundingClientRect();
+    return top <= headerBottom + 2 && bottom > headerBottom + 2;
+  });
+  const id = visible?.id || visible?.getAttribute("aria-labelledby");
+  return id ? "#" + id : "";
+}
+
 export function Language({
   locale,
   label,
@@ -30,7 +55,8 @@ export function Language({
             "/" +
               e.target.value +
               location.pathname.slice(locale.length + 1) +
-              location.hash,
+              location.search +
+              currentFragment(),
           )
         }
       >

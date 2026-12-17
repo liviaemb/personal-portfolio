@@ -41,7 +41,7 @@ export default async function Home({ params }: Props) {
           rel="noopener noreferrer"
           href="https://www.linkedin.com/in/liviaemb/"
         >
-          {t("linkedin")} ↗
+          {t("linkedin")} <span aria-hidden="true">↗</span>
         </a>
       </p>
     ),
@@ -107,7 +107,9 @@ export default async function Home({ params }: Props) {
       </main>
       <footer>
         {brand}
-        <a href="#top">{t("top")} ↑</a>
+        <a href="#top">
+          {t("top")} <span aria-hidden="true">↑</span>
+        </a>
       </footer>
     </div>
   );
