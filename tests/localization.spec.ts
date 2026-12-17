@@ -8,7 +8,7 @@ const languages = {
     "Senior QA Engineer",
     "Case study",
     "Under construction",
-    "Contact me on LinkedIn",
+    "Connect on LinkedIn",
   ],
   "pt-BR": [
     "Idioma",
@@ -16,7 +16,7 @@ const languages = {
     "Engenheira de QA Sênior",
     "Estudo de caso",
     "Em construção",
-    "Fale comigo no LinkedIn",
+    "Conecte-se pelo LinkedIn",
   ],
   es: [
     "Idioma",
@@ -24,7 +24,7 @@ const languages = {
     "Ingeniera sénior de QA",
     "Caso de estudio",
     "En construcción",
-    "Contáctame por LinkedIn",
+    "Conecta conmigo en LinkedIn",
   ],
   fr: [
     "Langue",
@@ -84,7 +84,7 @@ for (const [
               : status,
         );
         if (!path)
-          await expect(page.locator("#contact a")).toHaveAccessibleName(
+          await expect(page.locator('#contact a[href="https://www.linkedin.com/in/liviaemb/"]')).toHaveAccessibleName(
             contact,
           );
       }
