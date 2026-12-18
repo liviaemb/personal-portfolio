@@ -40,3 +40,32 @@ CI runs these checks on pull requests and uploads `playwright-report/` and `test
 ### Release gate
 
 Require green lint, typecheck, production build, privacy scan and desktop/mobile Playwright suites before merging. Test Lighthouse/contrast and verify production `SITE_URL` separately. Do not claim Lighthouse scores until measured on the production build.
+
+## Reporting and coverage
+
+Playwright discovers each specification once. The desktop (1440×900) and mobile (360×780) projects run Chromium at different viewport sizes with reduced motion. Mobile here means viewport coverage, without physical touch hardware or Safari emulation.
+
+| Definitions | Unique | Desktop | Mobile | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Home, localization, contact, projects and theme | 37 | 37 | 37 | 74 |
+| Executable Gherkin | 14 | 14 | 14 | 28 |
+| Accessibility, four locales × two themes | 8 | 8 | 8 | 16 |
+| Total | 59 | 59 | 59 | 118 |
+
+Each accessibility case scans home with an open disclosure, the public case study and one representative placeholder. These 48 scans are steps within 16 executions. The BDD adapter preserves the original keyword in each Playwright step and matches the remaining text against its definitions. Undefined steps fail. Do not run BDD again to populate the report.
+
+The shared fixture labels features and scenarios, browser and observed locale journeys. The Playwright parent suite identifies the viewport. API-only checks have no browser navigation. Allure Report 3, Playwright HTML and JUnit consume the same events. CI permits one retry and treats flaky outcomes as failures. Retries are attempts, not additional definitions.
+
+```sh
+npm test
+npm run allure:generate
+npm run allure:open
+```
+
+The npm test command clears previous raw results. Direct Playwright commands append to them. Archive any evidence you need before starting another run. Generation replaces the local HTML report. Open the standalone `allure-report/index.html` directly or use the loopback server above. Run generation even after a test failure to inspect the diagnostics.
+
+Under **Actions → Frontend → run → Artifacts**, download `playwright-reports` (HTML and JUnit), `allure-results` (raw JSON and attachments) and `allure-report` (generated report). Retention is 14 days. Failed tests retain screenshots and traces, which may include DOM content, source snippets and network traffic. Use only public demo inputs and review attachments, metadata and links before sharing. Never include secrets or private travel information.
+
+For a future approved static release, extract the generated report, review the embedded evidence, then serve the reviewed HTML from a dedicated static origin with suitable access controls. Keep raw results and traces out of the public directory. This workflow only produces CI artifacts.
+
+See [the quality audit](quality-audit.md) for measured results and manual checks.
