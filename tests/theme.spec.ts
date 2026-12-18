@@ -60,3 +60,27 @@ test("Saved Dark is applied before hydration", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator("body")).toHaveCSS("background-color", colors.dark);
 });
+
+
+for (const route of ["/en", "/en/projects/ourtrip", "/en/projects/ai-powered-testing"]) {
+  test(`Language and theme controls stay grouped at the right on ${route}`, async ({ page }) => {
+    await page.goto(route);
+    const header = page.locator("header");
+    const controls = header.locator(".header-preferences");
+    const language = controls.locator('select[name="language"]');
+    const theme = controls.locator(".theme-toggle");
+    await expect(controls).toBeVisible();
+    await expect(language).toBeVisible();
+    await expect(theme).toBeVisible();
+    const layout = await page.evaluate(() => {
+      const header = document.querySelector("header")!.getBoundingClientRect();
+      const group = document.querySelector(".header-preferences")!.getBoundingClientRect();
+      const language = document.querySelector('.header-preferences select[name="language"]')!.getBoundingClientRect();
+      const theme = document.querySelector(".header-preferences .theme-toggle")!.getBoundingClientRect();
+      return { headerRight: header.right, groupRight: group.right, languageRight: language.right, themeLeft: theme.left, yDiff: Math.abs((language.top + language.height / 2) - (theme.top + theme.height / 2)) };
+    });
+    expect(layout.headerRight - layout.groupRight).toBeLessThan(3);
+    expect(layout.languageRight).toBeLessThan(layout.themeLeft);
+    expect(layout.yDiff).toBeLessThan(9);
+  });
+}
