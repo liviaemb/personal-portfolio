@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 test("English default, keyboard skip link", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/en$/);
@@ -70,7 +70,7 @@ for (const locale of ["en", "pt-BR", "es", "fr"]) {
 }
 test("switches languages without horizontal overflow", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.locator("select option")).toHaveText([
+  await expect(page.locator("select[name=language] option")).toHaveText([
     "English",
     "Português (Brasil)",
     "Español",
@@ -82,7 +82,7 @@ test("switches languages without horizontal overflow", async ({ page }) => {
     fr: "À propos",
     en: "About",
   })) {
-    await page.getByRole("combobox").selectOption(locale);
+    await page.locator("select[name=language]").selectOption(locale);
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     await expect(page.locator("nav a").first()).toHaveText(about);
     await expect(page.locator("#cert li")).toHaveCount(6);

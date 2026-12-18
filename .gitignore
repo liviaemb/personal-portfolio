@@ -161,3 +161,6 @@ vite.config.ts.timestamp-*
 next-env.d.ts
 test-results/
 playwright-report/
+
+allure-results/
+allure-report/

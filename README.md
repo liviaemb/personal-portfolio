@@ -10,14 +10,21 @@ Edit translated content in `app/messages.ts` and theme tokens in `app/globals.cs
 
 ## Validation
 
+Executable Gherkin scenarios, the full QA coverage matrix, privacy audit limitations, and CI reports are documented in [docs/testing.md](docs/testing.md).
+
+
 Run from the repository root with port 3000 free.
 
 ```sh
+npm ci
 npm run lint
 npm run typecheck
 npm run build
+node tests/privacy.mjs
 npx playwright install --with-deps chromium
 npm test
+npm run allure:generate
+npm run allure:open
 ```
 
 Playwright starts the production server and checks navigation and locale switching at desktop and mobile sizes. Set CHROMIUM_PATH to use an existing Chromium executable. Run `npm start` separately for a manual preview after building.
@@ -30,3 +37,7 @@ The profile covers 5+ years of experience, four industry domains and three acade
 - Render the timeline and native keyboard-accessible disclosures in `app/profile-sections.tsx`. Certificate records accept an optional local badge path and official verification URL. Leave these absent until verified.
 - Use `app/metrics.tsx` for approved figures only. Project scope requires the project name and belongs inside the relevant project. Keep reach, retention, coverage and compliance figures out of the repository and build until approved.
 - Playwright checks localized headings, accent rendering in the wordmark text, timeline controls, approved totals and viewport width with all projects expanded. Review source and generated content for confidential information before publishing.
+
+## Quality evidence
+
+See the [quality audit](docs/quality-audit.md) and [test matrix](docs/testing.md). The full test command includes Gherkin and axe. The standalone Allure 3 report is at `allure-report/index.html`. In GitHub Actions, open the Frontend run and download `allure-report`, `allure-results` or `playwright-reports` under Artifacts. Review diagnostics before sharing. Set `SITE_URL` to the verified HTTPS origin before the production build so social previews, robots and sitemap URLs use the same origin as the canonical links.

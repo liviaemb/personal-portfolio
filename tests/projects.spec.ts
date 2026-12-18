@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("localized project journey and public references", async ({
   page: home,
@@ -34,7 +34,7 @@ test("localized project journey and public references", async ({
     en: "Case study",
   })) {
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.getByRole("combobox").selectOption(locale);
+    await page.locator("select[name=language]").selectOption(locale);
     await expect(page).toHaveURL("/" + locale + slug);
     await expect(page).toHaveTitle("OURTRIP · " + title + " — LÍVIA MOURA");
     await expect(page.locator("html")).toHaveAttribute("lang", locale);

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { upcoming } from "../app/projects/upcoming";
 
 const languages = {
@@ -70,6 +70,9 @@ for (const [
           );
         }
         const caseStudy = path === "/projects/ourtrip";
+        await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", origin + "/" + locale + path);
+        await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", await page.title());
+        await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(path && !caseStudy ? 1 : 0);
         expect(await page.title()).toContain(
           !path ? role : caseStudy ? study : status,
         );
@@ -102,7 +105,7 @@ for (const path of [
     const target = page.locator("#" + path.split("#")[1]);
     await expect(target).toBeInViewport();
     for (const locale of ["pt-BR", "es", "fr", "en"]) {
-      await page.getByRole("combobox").selectOption(locale);
+      await page.locator("select[name=language]").selectOption(locale);
       await expect(page).toHaveURL("/" + locale + path);
       await expect(target).toBeInViewport();
     }
@@ -111,7 +114,7 @@ for (const path of [
 test("manual scrolling overrides a stale section link", async ({ page }) => {
   await page.goto("/en#about");
   await page.locator("#work").evaluate((el) => el.scrollIntoView());
-  await page.getByRole("combobox").selectOption("fr");
+  await page.locator("select[name=language]").selectOption("fr");
   await expect(page).toHaveURL("/fr#work");
   await expect(page.locator("#work-title")).toBeInViewport();
 });

@@ -1,3 +1,4 @@
+import { pageMetadata } from "../../../seo";
 import Image from "next/image";
 import { StickyHeader, Language } from "../../../controls";
 import { translate, locales, type Props } from "../../../messages";
@@ -7,18 +8,14 @@ import { ProjectLinks, Chapter } from "../../../projects/components";
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  const { copy } = ourtrip(locale);
-  return {
-    title: "OURTRIP · " + copy.study + " — LÍVIA MOURA",
-    description: copy.summary,
-    alternates: {
-      canonical: "/" + locale + slug,
-      languages: {
-        ...Object.fromEntries(locales.map((l) => [l, "/" + l + slug])),
-        "x-default": "/en" + slug,
-      },
-    },
-  };
+  const { copy, cover } = ourtrip(locale);
+  return pageMetadata(
+    locale,
+    "/" + locale + slug,
+    "OURTRIP · " + copy.study + " — LÍVIA MOURA",
+    copy.summary,
+    cover.src,
+  );
 }
 export default async function CaseStudy({ params }: Props) {
   const { locale } = await params;
@@ -50,7 +47,7 @@ export default async function CaseStudy({ params }: Props) {
             <p className="intro mb-6">{copy.summary}</p>
             <ProjectLinks project={project} />
           </div>
-          <div className="bg-lavender p-[5%]">
+          <div className="bg-panel p-[5%]">
             <Image
               preload
               src={project.cover}
@@ -65,7 +62,7 @@ export default async function CaseStudy({ params }: Props) {
               <div key={name}>
                 <dt
                   lang="en"
-                  className="font-display text-wine font-bold text-xl"
+                  className="font-display text-accent font-bold text-xl"
                 >
                   {name}
                 </dt>
@@ -73,7 +70,7 @@ export default async function CaseStudy({ params }: Props) {
               </div>
             ))}
           </dl>
-          <div className="col-span-full grid sm:grid-cols-3 gap-5 bg-lavender p-[4%]">
+          <div className="col-span-full grid sm:grid-cols-3 gap-5 bg-panel p-[4%]">
             {project.gallery.map(({ src, title }) => (
               <figure key={title}>
                 <Image sizes="(min-width:640px) 26vw, 85vw" src={src} alt="" />

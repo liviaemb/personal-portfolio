@@ -1,3 +1,4 @@
+import { pageMetadata } from "../../../seo";
 import { notFound } from "next/navigation";
 import { Language, StickyHeader } from "../../../controls";
 import { locales, translate } from "../../../messages";
@@ -20,16 +21,13 @@ export async function generateMetadata({ params }: Props) {
   const path = "/projects/" + project.slug;
   const description = project.title + " · " + t("construction");
   return {
-    title: description + " — LÍVIA MOURA",
-    description,
+    ...pageMetadata(
+      locale,
+      "/" + locale + path,
+      description + " — LÍVIA MOURA",
+      description,
+    ),
     robots: { index: false },
-    alternates: {
-      canonical: "/" + locale + path,
-      languages: {
-        ...Object.fromEntries(locales.map((l) => [l, "/" + l + path])),
-        "x-default": "/en" + path,
-      },
-    },
   };
 }
 

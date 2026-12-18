@@ -24,7 +24,7 @@ function ExternalArrow() {
 }
 export function ProjectLinks({ project }: { project: Project }) {
   return (
-    <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-wine">
+    <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-accent">
       {project.links.map(({ label, href }) => (
         <a
           className="underline underline-offset-4 py-2"

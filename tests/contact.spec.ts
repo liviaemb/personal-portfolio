@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 const locales = {
   en: ["Let's connect.", "Connect on LinkedIn", "Explore my GitHub"],
