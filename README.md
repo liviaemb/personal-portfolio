@@ -10,6 +10,9 @@ Edit translated content in `app/messages.ts` and theme tokens in `app/globals.cs
 
 ## Validation
 
+Executable Gherkin scenarios, the full QA coverage matrix, privacy audit limitations, and CI reports are documented in [docs/testing.md](docs/testing.md).
+
+
 Run from the repository root with port 3000 free.
 
 ```sh
