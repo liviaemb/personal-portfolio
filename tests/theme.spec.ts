@@ -1,85 +1,59 @@
 import { expect, test } from "@playwright/test";
 
 const colors = { light: "rgb(245, 241, 232)", dark: "rgb(32, 32, 30)" };
+const names = {
+  en: ["Switch to dark mode", "Switch to light mode"],
+  "pt-BR": ["Ativar modo escuro", "Ativar modo claro"],
+  es: ["Activar modo oscuro", "Activar modo claro"],
+  fr: ["Activer le mode sombre", "Activer le mode clair"],
+} as const;
 
-for (const mode of ["dark", "light"] as const) {
-  const os = mode === "light" ? "dark" : "light";
-  test(`Feature: ${mode} preference overrides System across pages and locales`, async ({
-    page,
-  }) => {
+test("Light is the default even when the device requests Dark", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/en");
+  await expect(page.locator("body")).toHaveCSS("background-color", colors.light);
+  await expect(page.getByRole("button", { name: names.en[0] })).toHaveAttribute("aria-pressed", "false");
+  expect(await page.evaluate(() => localStorage.getItem("theme"))).toBeNull();
+});
+
+for (const [locale, [enableDark, enableLight]] of Object.entries(names)) {
+  test(`Light/Dark button toggles accessibly in ${locale}`, async ({ page }) => {
     const errors: string[] = [];
-    page.on("pageerror", (error) => errors.push(error.message));
-    page.on("console", (message) => {
-      if (message.type() === "error" || /hydrat/i.test(message.text()))
-        errors.push(message.text());
-    });
-    const theme = page.getByRole("combobox", { name: "Theme" });
-    const language = page.getByRole("combobox", { name: "Language" });
-    const checkLayout = async () => {
-      await expect(page.locator("body")).toHaveCSS(
-        "background-color",
-        colors[mode],
-      );
-      await page.evaluate(() => document.fonts.ready.then(() => true));
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-      const brand = await page.locator(".brand").first().boundingBox();
-      const control = await page.locator("header select").last().boundingBox();
-      expect(control!.y).toBeLessThan(brand!.y + brand!.height);
-    };
-    await test.step("Given System tracks changes to the device preference", async () => {
-      await page.emulateMedia({ colorScheme: mode });
-      await page.goto("/en");
-      await expect(theme).toHaveValue("system");
-      await expect(page.locator("body")).toHaveCSS(
-        "background-color",
-        colors[mode],
-      );
-      await page.emulateMedia({ colorScheme: os });
-      await expect(page.locator("body")).toHaveCSS(
-        "background-color",
-        colors[os],
-      );
-    });
-    await test.step("When I choose a theme with the keyboard", async () => {
-      await language.focus();
-      await page.keyboard.press("Tab");
-      await expect(theme).toBeFocused();
-      await theme.press(mode === "dark" ? "End" : "ArrowDown");
-      await expect(theme).toHaveValue(mode);
-      await checkLayout();
-    });
-    await test.step("Then refresh and project navigation preserve it", async () => {
-      await page.reload();
-      await expect(theme).toHaveValue(mode);
-      await checkLayout();
-      await page.goto("/en/projects/ourtrip");
-      await expect(theme).toHaveValue(mode);
-      await checkLayout();
-    });
-    await test.step("And switching languages keeps it until I return to System", async () => {
-      await language.selectOption("fr");
-      await expect(page).toHaveURL(/fr\/projects\/ourtrip$/);
-      const french = page.getByRole("combobox", { name: "Thème" });
-      await expect(french).toHaveValue(mode);
-      await checkLayout();
-      await french.selectOption("system");
-      await expect(page.locator("body")).toHaveCSS(
-        "background-color",
-        colors[os],
-      );
-      expect(
-        await page.evaluate(() => localStorage.getItem("theme")),
-      ).toBeNull();
-      expect(errors).toEqual([]);
-    });
+    page.on("pageerror", error => errors.push(error.message));
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/" + locale);
+    const darkButton = page.getByRole("button", { name: enableDark });
+    await expect(darkButton).toHaveAttribute("aria-pressed", "false");
+    await darkButton.focus();
+    await expect(darkButton).toBeFocused();
+    await darkButton.press("Enter");
+    const lightButton = page.getByRole("button", { name: enableLight });
+    await expect(lightButton).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("body")).toHaveCSS("background-color", colors.dark);
+    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("dark");
+    await page.reload();
+    await expect(page.getByRole("button", { name: enableLight })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("body")).toHaveCSS("background-color", colors.dark);
+    await page.getByRole("button", { name: enableLight }).click();
+    await expect(page.locator("body")).toHaveCSS("background-color", colors.light);
+    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(errors).toEqual([]);
   });
 }
 
-test("saved Dark is applied before hydration", async ({ page }) => {
+test("Theme choice survives language and page navigation", async ({ page }) => {
+  await page.goto("/en");
+  await page.getByRole("button", { name: names.en[0] }).click();
+  await page.locator("select[name=language]").selectOption("fr");
+  await expect(page).toHaveURL(/\/fr$/);
+  await expect(page.locator("body")).toHaveCSS("background-color", colors.dark);
+  await page.goto("/fr/projects/ourtrip");
+  await expect(page.locator("body")).toHaveCSS("background-color", colors.dark);
+  await expect(page.getByRole("button", { name: names.fr[1] })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("Saved Dark is applied before hydration", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.addInitScript(() => localStorage.setItem("theme", "dark"));
   await page.route("**/*.js", (route) => route.abort());
