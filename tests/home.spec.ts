@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 test("English default, keyboard skip link", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/en$/);

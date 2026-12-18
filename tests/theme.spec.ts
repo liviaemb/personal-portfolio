@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 const colors = { light: "rgb(245, 241, 232)", dark: "rgb(32, 32, 30)" };
 const names = {

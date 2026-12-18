@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { upcoming } from "../app/projects/upcoming";
 
 const languages = {
@@ -70,6 +70,9 @@ for (const [
           );
         }
         const caseStudy = path === "/projects/ourtrip";
+        await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", origin + "/" + locale + path);
+        await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", await page.title());
+        await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(path && !caseStudy ? 1 : 0);
         expect(await page.title()).toContain(
           !path ? role : caseStudy ? study : status,
         );

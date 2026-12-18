@@ -1,0 +1,10 @@
+{
+  "plugins": {
+    "awesome": {
+      "options": {
+        "singleFile": true,
+        "groupBy": ["feature", "story", "browser", "parentSuite", "locale"]
+      }
+    }
+  }
+}

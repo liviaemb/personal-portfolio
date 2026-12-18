@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -20,7 +20,7 @@ function readScenarios(): Scenario[] {
         result.push(scenario);
       } else if (/^(Given|When|Then|And|But)\s/.test(line)) {
         if (!scenario) throw new Error(`Step outside scenario: ${file}: ${line}`);
-        scenario.steps.push(line.replace(/^(Given|When|Then|And|But)\s+/, ""));
+        scenario.steps.push(line);
       } else if (!scenario && feature) {
         // Optional free-form feature description.
       } else {
@@ -34,8 +34,9 @@ function readScenarios(): Scenario[] {
 
 for (const scenario of readScenarios()) {
   test(`BDD: ${scenario.feature} — ${scenario.title}`, async ({ page, request }, testInfo) => {
-    for (const step of scenario.steps) {
-      await test.step(step, async () => {
+    for (const line of scenario.steps) {
+      await test.step(line, async () => {
+        const step = line.replace(/^\S+\s+/, "");
         let match: RegExpMatchArray | null;
         if ((match = step.match(/^I open the "([^"]+)" homepage(?: at section "([^"]+)")?$/))) {
           await page.goto("/" + match[1] + (match[2] ? "#" + match[2] : ""));

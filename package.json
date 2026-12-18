@@ -7,7 +7,10 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "allure:generate": "allure generate allure-results --clean",
+    "allure:open": "allure open allure-report --host 127.0.0.1",
+    "pretest": "node -e \"require('node:fs').rmSync('allure-results',{recursive:true,force:true})\""
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
@@ -19,11 +22,15 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "allure": "^3.34.1",
+    "allure-js-commons": "^3.16.0",
+    "allure-playwright": "^3.16.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
     "prettier": "^3.10.3",
