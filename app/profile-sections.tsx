@@ -31,7 +31,7 @@ export function Timeline({ locale, t }: Props) {
         <li key={job.company}>
           {period(job.start, job.end)}
           <h3>{job.company}</h3>
-          <p className="font-bold text-wine mb-5">{t(job.role)}</p>
+          <p className="font-bold text-accent mb-5">{t(job.role)}</p>
           {"projects" in job ? (
             job.projects.map(([name, start, end, key]) => (
               <details key={key}>

@@ -50,7 +50,7 @@ export default async function CaseStudy({ params }: Props) {
             <p className="intro mb-6">{copy.summary}</p>
             <ProjectLinks project={project} />
           </div>
-          <div className="bg-lavender p-[5%]">
+          <div className="bg-panel p-[5%]">
             <Image
               preload
               src={project.cover}
@@ -65,7 +65,7 @@ export default async function CaseStudy({ params }: Props) {
               <div key={name}>
                 <dt
                   lang="en"
-                  className="font-display text-wine font-bold text-xl"
+                  className="font-display text-accent font-bold text-xl"
                 >
                   {name}
                 </dt>
@@ -73,7 +73,7 @@ export default async function CaseStudy({ params }: Props) {
               </div>
             ))}
           </dl>
-          <div className="col-span-full grid sm:grid-cols-3 gap-5 bg-lavender p-[4%]">
+          <div className="col-span-full grid sm:grid-cols-3 gap-5 bg-panel p-[4%]">
             {project.gallery.map(({ src, title }) => (
               <figure key={title}>
                 <Image sizes="(min-width:640px) 26vw, 85vw" src={src} alt="" />

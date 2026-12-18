@@ -28,7 +28,21 @@ export default async function Layout({
   params,
 }: Props & { children: React.ReactNode }) {
   return (
-    <html lang={(await params).locale}>
+    <html lang={(await params).locale} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+          try {
+            const mode = localStorage.getItem("theme");
+            if (mode === "light" || mode === "dark") {
+              document.documentElement.dataset.theme = mode;
+            }
+          } catch {}
+        `,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

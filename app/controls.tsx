@@ -33,6 +33,67 @@ function currentFragment() {
   return id ? "#" + id : "";
 }
 
+const themeLabels: Record<string, string[]> = {
+  en: ["Theme", "System", "Light", "Dark"],
+  "pt-BR": ["Tema", "Sistema", "Claro", "Escuro"],
+  es: ["Tema", "Sistema", "Claro", "Oscuro"],
+  fr: ["Thème", "Système", "Clair", "Sombre"],
+};
+
+function Theme({ locale }: { locale: string }) {
+  const [label, system, light, dark] = themeLabels[locale];
+  const select = useRef<HTMLSelectElement>(null);
+  useLayoutEffect(() => {
+    // Next replaces the html attributes on locale navigation without
+    // re-running the initial document script. Restore before the next paint.
+    const root = document.documentElement;
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+    } catch {
+      // Storage may be disabled.
+    }
+    select.current!.value = root.dataset.theme ?? "system";
+  }, [locale]);
+
+  return (
+    <label className="relative grid size-8 place-items-center" title={label}>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+        <circle
+          cx="10"
+          cy="10"
+          r="8"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          fill="none"
+        />
+        <path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z" />
+      </svg>
+      <select
+        ref={select}
+        aria-label={label}
+        className="absolute inset-0 size-full cursor-pointer opacity-0 normal-case"
+        onChange={({ currentTarget }) => {
+          const mode = currentTarget.value;
+          const root = document.documentElement;
+          if (mode === "system") delete root.dataset.theme;
+          else root.dataset.theme = mode;
+          try {
+            if (mode === "system") localStorage.removeItem("theme");
+            else localStorage.setItem("theme", mode);
+          } catch {
+            // Keep the selection usable when storage is blocked.
+          }
+        }}
+      >
+        <option value="system">{system}</option>
+        <option value="light">{light}</option>
+        <option value="dark">{dark}</option>
+      </select>
+    </label>
+  );
+}
+
 export function Language({
   locale,
   label,
@@ -44,29 +105,33 @@ export function Language({
 }) {
   const router = useRouter();
   return (
-    <label className="relative flex items-center">
-      {locale.toUpperCase()} ﹀
-      <select
-        className="normal-case absolute inset-0 w-full opacity-0 cursor-pointer"
-        aria-label={label}
-        value={locale}
-        onChange={(e) =>
-          router.push(
-            "/" +
-              e.target.value +
-              location.pathname.slice(locale.length + 1) +
-              location.search +
-              currentFragment(),
-          )
-        }
-      >
-        {locales.map((l) => (
-          <option key={l} value={l} lang={l}>
-            {languageNames[l] ?? l}
-          </option>
-        ))}
-      </select>
-    </label>
+    <>
+      <label className="relative flex items-center">
+        {locale.toUpperCase()} ﹀
+        <select
+          className="normal-case absolute inset-0 w-full opacity-0 cursor-pointer"
+          aria-label={label}
+          name="language"
+          value={locale}
+          onChange={(e) =>
+            router.push(
+              "/" +
+                e.target.value +
+                location.pathname.slice(locale.length + 1) +
+                location.search +
+                currentFragment(),
+            )
+          }
+        >
+          {locales.map((l) => (
+            <option key={l} value={l} lang={l}>
+              {languageNames[l] ?? l}
+            </option>
+          ))}
+        </select>
+      </label>
+      <Theme locale={locale} />
+    </>
   );
 }
 

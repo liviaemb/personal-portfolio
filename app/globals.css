@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @theme {
+  --color-accent: light-dark(var(--color-wine), var(--color-lavender));
+  --color-panel: light-dark(var(--color-lavender), #393346);
   --color-cream: #f5f1e8;
   --color-ink: #20201e;
   --color-wine: #78263d;
@@ -9,8 +11,32 @@
   --font-display: "Space Grotesk Variable", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(var(--color-cream), var(--color-ink));
+  --foreground: light-dark(var(--color-ink), var(--color-cream));
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+.bg-lime,
+.bg-lavender {
+  color: var(--color-ink);
+}
+.bg-ink {
+  background: light-dark(var(--color-ink), #343432);
+}
+.cta,
+.upcoming .bg-wine,
+.upcoming .bg-ink {
+  box-shadow: inset 0 0 0 1px light-dark(transparent, var(--color-lavender));
+}
 body {
-  @apply bg-cream text-ink;
+  background: var(--surface);
+  color: var(--foreground);
   font-size: 1.1rem;
   line-height: 1.65;
 }
@@ -32,7 +58,7 @@ footer {
 header,
 .hero,
 section {
-  border-bottom: 1px solid #20201e66;
+  border-bottom: 1px solid light-dark(#20201e66, #f5f1e866);
 }
 header {
   gap: 0.6rem;
@@ -48,8 +74,8 @@ nav {
 .section-links {
   position: absolute;
   inset: 100% 0 auto;
-  background: var(--color-cream);
-  border-block: 1px solid #20201e66;
+  background: var(--surface);
+  border-block: 1px solid light-dark(#20201e66, #f5f1e866);
   max-height: calc(100dvh - var(--header-height, 8rem));
   overflow: auto;
   padding: 0.5rem;
@@ -130,7 +156,7 @@ h1 {
 }
 .role {
   font-size: clamp(1.6rem, 3vw, 3rem);
-  color: var(--color-wine);
+  color: var(--color-accent);
 }
 .focus {
   font-size: clamp(1rem, 1.65vw, 1.5rem);
@@ -164,7 +190,7 @@ h3 {
 }
 h2 small {
   display: block;
-  color: var(--color-wine);
+  color: var(--color-accent);
   margin-bottom: 1rem;
 }
 .intro {
@@ -173,7 +199,7 @@ h2 small {
   letter-spacing: -0.03em;
 }
 .featured-project {
-  @apply bg-lavender;
+  background: var(--color-panel);
   padding: 5%;
   display: grid;
   gap: 1.5rem;
@@ -220,7 +246,7 @@ button:hover,
 }
 :focus-visible,
 label:focus-within {
-  outline: 3px solid var(--color-wine);
+  outline: 3px solid var(--color-accent);
   outline-offset: 5px;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -247,10 +273,10 @@ label:focus-within {
 .profile-list > * + * {
   margin-top: 1.25rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #20201e33;
+  border-top: 1px solid light-dark(#20201e33, #f5f1e833);
 }
 .profile-list small {
-  color: var(--color-wine);
+  color: var(--color-accent);
 }
 .profile-list h3 {
   font-size: clamp(1.3rem, 2vw, 2rem);
@@ -309,7 +335,7 @@ section > * {
   top: 0.6rem;
   width: 0.8rem;
   height: 0.8rem;
-  background: var(--color-wine);
+  background: var(--color-accent);
   border-radius: 50%;
   transform: translateX(-50%);
 }
@@ -319,21 +345,21 @@ section > * {
   left: 0;
   top: 1rem;
   bottom: -1rem;
-  border-left: 1px solid var(--color-wine);
+  border-left: 1px solid var(--color-accent);
 }
 .timeline small {
   display: block;
-  color: var(--color-wine);
+  color: var(--color-accent);
 }
 .timeline h3 {
   font-size: clamp(1.65rem, 3vw, 3rem);
   margin: 0.5rem 0;
 }
 details {
-  border-top: 1px solid #20201e55;
+  border-top: 1px solid light-dark(#20201e55, #f5f1e855);
 }
 details:last-child {
-  border-bottom: 1px solid #20201e55;
+  border-bottom: 1px solid light-dark(#20201e55, #f5f1e855);
 }
 summary {
   display: flex;
@@ -352,7 +378,7 @@ summary::after {
   width: 0.6rem;
   height: 0.6rem;
   flex: none;
-  border: solid var(--color-wine);
+  border: solid var(--color-accent);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
   margin-right: 0.5rem;
@@ -362,7 +388,7 @@ details[open] summary::after {
 }
 summary:hover,
 details[open] summary {
-  color: var(--color-wine);
+  color: var(--color-accent);
 }
 details > div {
   padding-bottom: 1.5rem;
@@ -402,7 +428,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--color-cream);
+  background: var(--surface);
 }
 .case section p,
 .case section > dl dd {
