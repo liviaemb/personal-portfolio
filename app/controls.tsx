@@ -33,64 +33,60 @@ function currentFragment() {
   return id ? "#" + id : "";
 }
 
-const themeLabels: Record<string, string[]> = {
-  en: ["Theme", "System", "Light", "Dark"],
-  "pt-BR": ["Tema", "Sistema", "Claro", "Escuro"],
-  es: ["Tema", "Sistema", "Claro", "Oscuro"],
-  fr: ["Thème", "Système", "Clair", "Sombre"],
+const themeLabels: Record<string, [string, string]> = {
+  en: ["Switch to dark mode", "Switch to light mode"],
+  "pt-BR": ["Ativar modo escuro", "Ativar modo claro"],
+  es: ["Activar modo oscuro", "Activar modo claro"],
+  fr: ["Activer le mode sombre", "Activer le mode clair"],
 };
 
 function Theme({ locale }: { locale: string }) {
-  const [label, system, light, dark] = themeLabels[locale];
-  const select = useRef<HTMLSelectElement>(null);
+  const [isDark, setIsDark] = useState(false);
+
   useLayoutEffect(() => {
-    // Next replaces the html attributes on locale navigation without
-    // re-running the initial document script. Restore before the next paint.
-    const root = document.documentElement;
+    // Restore the explicit choice after client-side locale navigation.
+    // Light is always the default, regardless of OS preferences.
+    let saved = false;
     try {
-      const saved = localStorage.getItem("theme");
-      if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+      saved = localStorage.getItem("theme") === "dark";
     } catch {
-      // Storage may be disabled.
+      // Storage may be unavailable.
     }
-    select.current!.value = root.dataset.theme ?? "system";
+    document.documentElement.dataset.theme = saved ? "dark" : "light";
+    setIsDark(saved);
   }, [locale]);
 
+  const toggle = () => {
+    const next = document.documentElement.dataset.theme !== "dark";
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+    setIsDark(next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      // Allow switching themes even when storage is unavailable.
+    }
+  };
+
   return (
-    <label className="relative grid size-8 place-items-center" title={label}>
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
-        <circle
-          cx="10"
-          cy="10"
-          r="8"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          fill="none"
-        />
-        <path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z" />
-      </svg>
-      <select
-        ref={select}
-        aria-label={label}
-        className="absolute inset-0 size-full cursor-pointer opacity-0 normal-case"
-        onChange={({ currentTarget }) => {
-          const mode = currentTarget.value;
-          const root = document.documentElement;
-          if (mode === "system") delete root.dataset.theme;
-          else root.dataset.theme = mode;
-          try {
-            if (mode === "system") localStorage.removeItem("theme");
-            else localStorage.setItem("theme", mode);
-          } catch {
-            // Keep the selection usable when storage is blocked.
-          }
-        }}
-      >
-        <option value="system">{system}</option>
-        <option value="light">{light}</option>
-        <option value="dark">{dark}</option>
-      </select>
-    </label>
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={toggle}
+      aria-pressed={isDark}
+      aria-label={themeLabels[locale][isDark ? 1 : 0]}
+      title={themeLabels[locale][isDark ? 1 : 0]}
+    >
+      {isDark ? (
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+      ) : (
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z" />
+        </svg>
+      )}
+    </button>
   );
 }
 
