@@ -101,7 +101,7 @@ export function Language({
 }) {
   const router = useRouter();
   return (
-    <>
+    <div className="header-preferences">
       <label className="relative flex items-center">
         {locale.toUpperCase()} ﹀
         <select
@@ -127,7 +127,7 @@ export function Language({
         </select>
       </label>
       <Theme locale={locale} />
-    </>
+    </div>
   );
 }
 
