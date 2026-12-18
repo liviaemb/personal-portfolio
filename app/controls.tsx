@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState, useRef, useLayoutEffect } from "react";
+import { useState, useRef, useLayoutEffect, useSyncExternalStore } from "react";
 const languageNames: Record<string, string> = {
   en: "English",
   "pt-BR": "Português (Brasil)",
@@ -41,7 +41,14 @@ const themeLabels: Record<string, [string, string]> = {
 };
 
 function Theme({ locale }: { locale: string }) {
-  const [isDark, setIsDark] = useState(false);
+  const isDark = useSyncExternalStore(
+    (notify) => {
+      window.addEventListener("portfolio-themechange", notify);
+      return () => window.removeEventListener("portfolio-themechange", notify);
+    },
+    () => document.documentElement.dataset.theme === "dark",
+    () => false,
+  );
 
   useLayoutEffect(() => {
     // Restore the explicit choice after client-side locale navigation.
@@ -53,13 +60,13 @@ function Theme({ locale }: { locale: string }) {
       // Storage may be unavailable.
     }
     document.documentElement.dataset.theme = saved ? "dark" : "light";
-    setIsDark(saved);
+    window.dispatchEvent(new Event("portfolio-themechange"));
   }, [locale]);
 
   const toggle = () => {
     const next = document.documentElement.dataset.theme !== "dark";
     document.documentElement.dataset.theme = next ? "dark" : "light";
-    setIsDark(next);
+    window.dispatchEvent(new Event("portfolio-themechange"));
     try {
       localStorage.setItem("theme", next ? "dark" : "light");
     } catch {
