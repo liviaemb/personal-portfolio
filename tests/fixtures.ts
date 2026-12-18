@@ -1,15 +1,19 @@
 import { test as base } from "@playwright/test";
 import { basename } from "node:path";
-import { feature, label, story } from "allure-js-commons";
+import { displayName, feature, label, story } from "allure-js-commons";
 
 export { expect } from "@playwright/test";
+
+const capitalizeFirst = (value: string) =>
+  value.charAt(0).toLocaleUpperCase("en") + value.slice(1);
 
 export const test = base.extend<{ reporting: void }>({
   reporting: [
     async ({ page, browserName }, use, info) => {
       const bdd = info.title.match(/^BDD: (.+?) — (.+)$/);
-      await feature(bdd?.[1] ?? basename(info.file, ".spec.ts"));
-      await story(bdd?.[2] ?? info.title);
+      await feature(capitalizeFirst(bdd?.[1] ?? basename(info.file, ".spec.ts")));
+      await story(capitalizeFirst(bdd?.[2] ?? info.title));
+      await displayName(capitalizeFirst(info.title));
       await label("browser", browserName);
       const locales = new Set<string>();
       page.on("framenavigated", (frame) => {
