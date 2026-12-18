@@ -7,8 +7,8 @@
   --color-wine: #78263d;
   --color-lime: #d7e65b;
   --color-lavender: #c6b8e8;
-  --font-sans: "Manrope Variable", sans-serif;
-  --font-display: "Space Grotesk Variable", sans-serif;
+  --font-sans: var(--manrope), sans-serif;
+  --font-display: var(--space), sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
 :root {
@@ -560,4 +560,10 @@ header {
   .contact-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* Keep focus rings on adjacent cards separate at narrow widths. */
+.upcoming a:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 2px;
 }

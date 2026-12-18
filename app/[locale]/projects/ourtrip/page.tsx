@@ -1,3 +1,4 @@
+import { pageMetadata } from "../../../seo";
 import Image from "next/image";
 import { StickyHeader, Language } from "../../../controls";
 import { translate, locales, type Props } from "../../../messages";
@@ -7,18 +8,14 @@ import { ProjectLinks, Chapter } from "../../../projects/components";
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  const { copy } = ourtrip(locale);
-  return {
-    title: "OURTRIP · " + copy.study + " — LÍVIA MOURA",
-    description: copy.summary,
-    alternates: {
-      canonical: "/" + locale + slug,
-      languages: {
-        ...Object.fromEntries(locales.map((l) => [l, "/" + l + slug])),
-        "x-default": "/en" + slug,
-      },
-    },
-  };
+  const { copy, cover } = ourtrip(locale);
+  return pageMetadata(
+    locale,
+    "/" + locale + slug,
+    "OURTRIP · " + copy.study + " — LÍVIA MOURA",
+    copy.summary,
+    cover.src,
+  );
 }
 export default async function CaseStudy({ params }: Props) {
   const { locale } = await params;

@@ -110,7 +110,7 @@ export function Language({
   return (
     <div className="header-preferences">
       <label className="relative flex items-center">
-        {locale.toUpperCase()} ﹀
+        <span aria-hidden="true">{locale.toUpperCase()} ﹀</span>
         <select
           className="normal-case absolute inset-0 w-full opacity-0 cursor-pointer"
           aria-label={label}
