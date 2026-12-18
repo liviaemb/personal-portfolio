@@ -86,6 +86,18 @@ header {
 nav {
   margin-left: auto;
 }
+.header-preferences {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-left: auto;
+  flex: none;
+}
+.header-preferences label {
+  white-space: nowrap;
+}
+
 .menu-toggle {
   display: grid;
   place-items: center;
