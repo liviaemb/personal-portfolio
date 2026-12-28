@@ -6,7 +6,7 @@ Static-first portfolio built with Next.js App Router, TypeScript, Tailwind CSS a
 
 Use Node.js 24 and npm. Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
 
-Edit translated content in `app/messages.ts` and theme tokens in `app/globals.css`. Before publishing, set SITE_URL to the verified public origin at build time for canonical and hreflang links (defaults to http://localhost:3000). The localized /[locale]/projects/ourtrip case study uses Chromium captures from [the public demo](https://github.com/liviaemb/ourtrip-demo/tree/b0c758edec7dd9b5d7897acd80953d51b7a45b0f/docs). Retain the artwork terms in docs/assets.md there and public/ourtrip/lucide-license.txt when reusing them.
+Edit translated content in `app/messages.ts` and theme tokens in `app/globals.css`. Before publishing, set SITE_URL to the verified public origin at build time for canonical and hreflang links (defaults to https://liviamoura.com). The localized /[locale]/projects/ourtrip case study uses Chromium captures from [the public demo](https://github.com/liviaemb/ourtrip-demo/tree/b0c758edec7dd9b5d7897acd80953d51b7a45b0f/docs). Retain the artwork terms in docs/assets.md there and public/ourtrip/lucide-license.txt when reusing them.
 
 ## Validation
 
@@ -41,3 +41,7 @@ The profile covers 5+ years of experience, four industry domains and three acade
 ## Quality evidence
 
 See the [quality audit](docs/quality-audit.md) and [test matrix](docs/testing.md). The full test command includes Gherkin and axe. The standalone Allure 3 report is at `allure-report/index.html`. In GitHub Actions, open the Frontend run and download `allure-report`, `allure-results` or `playwright-reports` under Artifacts. Review diagnostics before sharing. Set `SITE_URL` to the verified HTTPS origin before the production build so social previews, robots and sitemap URLs use the same origin as the canonical links.
+
+## Production
+
+Next.js exports static HTML, route data and hashed assets to `out/` for Cloudflare Pages Direct Upload. Use Node 24, `npm ci`, `SITE_URL=https://liviamoura.com npm run build` and `npm start` to inspect the export at http://127.0.0.1:3000/en. Run `npm test` with the local server stopped. Production requires an approved manual GitHub Actions run on master. See the [deployment guide](docs/deployment.md) for preview, DNS, safeguards and rollback.
