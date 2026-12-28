@@ -50,11 +50,11 @@ jobs:
           name: allure-report
           path: allure-report/
           retention-days: 14
-      - name: Save tested Pages export for approved releases
-        if: github.event_name == 'workflow_dispatch' && success()
+      - name: Upload tested Pages static export
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: pages-export
           path: out/
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 14
