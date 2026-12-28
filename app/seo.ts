@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { locales } from "./messages";
 
-export const origin = new URL(process.env.SITE_URL || "http://localhost:3000")
+export const origin = new URL(process.env.SITE_URL || "https://liviamoura.com")
   .origin;
 const ogLocales: Record<string, string> = {
   en: "en_US",

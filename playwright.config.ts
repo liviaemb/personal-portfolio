@@ -10,13 +10,13 @@ export default defineConfig({
     ["junit", { outputFile: "test-results/junit.xml" }],
   ],
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: process.env.PREVIEW_URL || "http://127.0.0.1:3000",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     reducedMotion: "reduce",
     launchOptions: { executablePath: process.env.CHROMIUM_PATH },
   },
-  webServer: { command: "npm start", url: "http://localhost:3000/en" },
+  webServer: process.env.PREVIEW_URL ? undefined : { command: "npm start", url: "http://127.0.0.1:3000/en" },
   projects: [
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
     { name: "mobile", use: { viewport: { width: 360, height: 780 } } },

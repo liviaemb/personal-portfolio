@@ -3,6 +3,6 @@ import ts from "eslint-config-next/typescript";
 const config = [
   ...next,
   ...ts,
-  { ignores: ["test-results/**", "playwright-report/**", "allure-report/**", "allure-results/**"] },
+  { ignores: [".wrangler/**", "test-results/**", "playwright-report/**", "allure-report/**", "allure-results/**"] },
 ];
 export default config;

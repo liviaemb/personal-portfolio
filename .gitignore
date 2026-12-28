@@ -164,3 +164,4 @@ playwright-report/
 
 allure-results/
 allure-report/
+.wrangler/

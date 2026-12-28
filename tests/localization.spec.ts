@@ -35,7 +35,7 @@ const languages = {
     "Contactez-moi sur LinkedIn",
   ],
 };
-const origin = new URL(process.env.SITE_URL || "http://localhost:3000").origin;
+const origin = new URL(process.env.SITE_URL || "https://liviamoura.com").origin;
 
 for (const [
   locale,
