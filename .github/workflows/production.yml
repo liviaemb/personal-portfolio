@@ -1,0 +1,50 @@
+name: Publish portfolio
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: Full approved master commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/master' && github.sha == inputs.approved_sha && github.run_attempt == 1
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-export
+          path: out
+      - name: Check current master and reject duplicate releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PROJECT: ${{ vars.PAGES_PROJECT }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)" = "$GITHUB_SHA"
+          [[ "$PROJECT" =~ ^[a-z0-9-]+$ ]]
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" |
+            jq -e --arg sha "$GITHUB_SHA" '.success and .result.production_branch == "master" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash != $sha' >/dev/null
+          npm run deploy:pages -- --project-name "$PROJECT" --branch master --commit-hash "$GITHUB_SHA"

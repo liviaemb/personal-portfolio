@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const roots = ["public", ".next/static", ".next/server/app"];
+const roots = ["public", "out", ".next/static", ".next/server/app"];
 const extensions = /\.(?:html|js|json|txt|css|svg|xml|map|rsc)$/i;
 const forbidden = [
   { label: "Private GitHub repository URL", pattern: /github\.com\/liviaemb\/ourtrip(?=[\/"'\s?#]|$)/i },
