@@ -84,6 +84,7 @@ for (const [locale, status] of Object.entries({
     await expect(page.locator("#work article h3")).toHaveText([
       "OURTRIP",
       "Playwright Automation Framework",
+      "REST Assured API Testing",
     ]);
     await expect(page.locator(".hero svg g")).toHaveAttribute(
       "transform",
@@ -105,7 +106,6 @@ for (const [locale, status] of Object.entries({
     } else expect(layout.stacked).toBe(true);
     const cards = page.locator(".upcoming a");
     await expect(cards.locator("h3")).toHaveText([
-      "REST Assured API Testing",
       "Performance Testing Lab",
       "AI-Powered Testing",
     ]);
@@ -113,10 +113,9 @@ for (const [locale, status] of Object.entries({
       nodes.map((n) => n.getBoundingClientRect().toJSON()),
     );
     expect(boxes[0].top).toBe(boxes[1].top);
-    expect(boxes[2].top).toBeGreaterThan(boxes[0].top);
     for (const [i, card] of (await cards.all()).entries()) {
       expect(
-        Math.abs(boxes[i].width - boxes[i].height * (i === 2 ? 2 : 1)),
+        Math.abs(boxes[i].width - boxes[i].height),
       ).toBeLessThan(1);
       await expect(card.locator("small")).toHaveText(status);
       await expect(card).toHaveAttribute("target", "_blank");
@@ -139,56 +138,71 @@ for (const [locale, status] of Object.entries({
   });
 }
 
-test("Playwright case study links to the scenario and verified run", async ({
-  page,
-}) => {
-  const repo = "https://github.com/liviaemb/playwright-automation-framework";
-  const slug = "/projects/playwright-automation-framework";
-  for (const locale of ["en", "pt-BR", "es", "fr"]) {
-    await page.goto("/" + locale + "#work");
-    const card = page
-      .locator("#work article")
-      .filter({ hasText: "Playwright Automation Framework" });
-    const read = card.locator(".cta");
-    await expect(read).toHaveAttribute("href", "/" + locale + slug);
-    await expect(read).toHaveAttribute("rel", "noopener noreferrer");
-    const [study] = await Promise.all([
-      page.waitForEvent("popup"),
-      read.click(),
-    ]);
-    await expect(study.locator("h1")).toHaveText(
-      "Playwright Automation Framework",
-    );
-    await expect(study.locator("main section")).toHaveCount(4);
-    for (const path of [
-      "",
-      "/blob/13253d2/tests/features/cart.feature",
-      "/actions/runs/52523458668",
-    ]) {
-      await expect(
-        study.locator('.hero a[href="' + repo + path + '"]'),
-      ).toBeVisible();
+for (const studyCase of [
+  {
+    title: "Playwright Automation Framework",
+    id: "playwright-automation-framework",
+    scenario: "/blob/13253d2/tests/features/cart.feature",
+    run: "/actions/runs/52523458668",
+    images: 3,
+  },
+  {
+    title: "REST Assured API Testing",
+    id: "rest-assured-api-testing",
+    scenario: "/blob/4184548/src/test/resources/features/collections.feature",
+    run: "/actions/runs/52594447925",
+    images: 2,
+  },
+]) {
+  test(studyCase.title + " links to the scenario and verified run", async ({ page }) => {
+    const repo = "https://github.com/liviaemb/" + studyCase.id;
+    const slug = "/projects/" + studyCase.id;
+    for (const locale of ["en", "pt-BR", "es", "fr"]) {
+      await page.goto("/" + locale + "#work");
+      const card = page
+        .locator("#work article")
+        .filter({ hasText: studyCase.title });
+      const read = card.locator(".cta");
+      await expect(read).toHaveAttribute("href", "/" + locale + slug);
+      await expect(read).toHaveAttribute("rel", "noopener noreferrer");
+      const [study] = await Promise.all([
+        page.waitForEvent("popup"),
+        read.click(),
+      ]);
+      await expect(study.locator("h1")).toHaveText(
+        studyCase.title,
+      );
+      await expect(study.locator("main section")).toHaveCount(4);
+      for (const path of [
+        "",
+        studyCase.scenario,
+        studyCase.run,
+      ]) {
+        await expect(
+          study.locator('.hero a[href="' + repo + path + '"]'),
+        ).toBeVisible();
+      }
+      const images = study.locator("main img");
+      await expect(images).toHaveCount(studyCase.images);
+      for (const image of await images.all()) {
+        await image.scrollIntoViewIfNeeded();
+        await expect(image).toHaveAttribute("alt", /.+/);
+        await expect
+          .poll(() =>
+            image.evaluate((el) => (el as HTMLImageElement).naturalWidth),
+          )
+          .toBeGreaterThan(0);
+      }
+      expect(
+        await study.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      await expect(study.locator("footer a").first()).toHaveAttribute(
+        "href",
+        "/" + locale + "#work",
+      );
+      await study.close();
     }
-    const images = study.locator("main img");
-    await expect(images).toHaveCount(3);
-    for (const image of await images.all()) {
-      await image.scrollIntoViewIfNeeded();
-      await expect(image).toHaveAttribute("alt", /.+/);
-      await expect
-        .poll(() =>
-          image.evaluate((el) => (el as HTMLImageElement).naturalWidth),
-        )
-        .toBeGreaterThan(0);
-    }
-    expect(
-      await study.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-    await expect(study.locator("footer a").first()).toHaveAttribute(
-      "href",
-      "/" + locale + "#work",
-    );
-    await study.close();
-  }
-});
+  });
+}

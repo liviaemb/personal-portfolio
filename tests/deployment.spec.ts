@@ -14,9 +14,9 @@ test("Pages routing, headers and search discovery", async ({ request }) => {
   const robots = await request.get("/robots.txt");
   expect(await robots.text()).toContain("Sitemap: " + origin + "/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap.match(/<loc>/g)).toHaveLength(12);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(16);
   for (const locale of ["en", "pt-BR", "es", "fr"]) {
-    for (const path of ["", "/projects/ourtrip", "/projects/playwright-automation-framework"]) {
+    for (const path of ["", "/projects/ourtrip", "/projects/playwright-automation-framework", "/projects/rest-assured-api-testing"]) {
       expect(sitemap).toContain(`<loc>${origin}/${locale}${path}</loc>`);
     }
   }
