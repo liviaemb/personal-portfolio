@@ -4,7 +4,7 @@ test("localized project journey and public references", async ({
   page: home,
 }) => {
   await home.goto("/en#work");
-  const study = home.getByRole("link", { name: "Read case study" });
+  const study = home.locator('a[href="/en/projects/ourtrip"]');
   for (const link of [
     study,
     ...(await home.locator('a[href^="https://"]').all()),
@@ -81,12 +81,15 @@ for (const [locale, status] of Object.entries({
     await page.goto("/" + locale + "#work");
     await expect(page.locator(".hero svg")).toBeVisible();
     await expect(page.locator(".hero button,.hero figcaption")).toHaveCount(0);
-    await expect(page.locator("#work article h3")).toHaveText("OURTRIP");
+    await expect(page.locator("#work article h3")).toHaveText([
+      "OURTRIP",
+      "Playwright Automation Framework",
+    ]);
     await expect(page.locator(".hero svg g")).toHaveAttribute(
       "transform",
       "translate(110 110) rotate(-20)",
     );
-    const featured = page.locator("#work article");
+    const featured = page.locator("#work article").first();
     const layout = await featured.evaluate((card) => {
       const text = card.querySelector("p")!.getBoundingClientRect();
       const image = card.querySelector("img")!.getBoundingClientRect();
@@ -102,7 +105,6 @@ for (const [locale, status] of Object.entries({
     } else expect(layout.stacked).toBe(true);
     const cards = page.locator(".upcoming a");
     await expect(cards.locator("h3")).toHaveText([
-      "Playwright Automation Framework",
       "REST Assured API Testing",
       "Performance Testing Lab",
       "AI-Powered Testing",
@@ -113,7 +115,9 @@ for (const [locale, status] of Object.entries({
     expect(boxes[0].top).toBe(boxes[1].top);
     expect(boxes[2].top).toBeGreaterThan(boxes[0].top);
     for (const [i, card] of (await cards.all()).entries()) {
-      expect(Math.abs(boxes[i].width - boxes[i].height)).toBeLessThan(1);
+      expect(
+        Math.abs(boxes[i].width - boxes[i].height * (i === 2 ? 2 : 1)),
+      ).toBeLessThan(1);
       await expect(card.locator("small")).toHaveText(status);
       await expect(card).toHaveAttribute("target", "_blank");
       await expect(card).toHaveAttribute("rel", "noopener noreferrer");
@@ -134,3 +138,57 @@ for (const [locale, status] of Object.entries({
     }
   });
 }
+
+test("Playwright case study links to the scenario and verified run", async ({
+  page,
+}) => {
+  const repo = "https://github.com/liviaemb/playwright-automation-framework";
+  const slug = "/projects/playwright-automation-framework";
+  for (const locale of ["en", "pt-BR", "es", "fr"]) {
+    await page.goto("/" + locale + "#work");
+    const card = page
+      .locator("#work article")
+      .filter({ hasText: "Playwright Automation Framework" });
+    const read = card.locator(".cta");
+    await expect(read).toHaveAttribute("href", "/" + locale + slug);
+    await expect(read).toHaveAttribute("rel", "noopener noreferrer");
+    const [study] = await Promise.all([
+      page.waitForEvent("popup"),
+      read.click(),
+    ]);
+    await expect(study.locator("h1")).toHaveText(
+      "Playwright Automation Framework",
+    );
+    await expect(study.locator("main section")).toHaveCount(4);
+    for (const path of [
+      "",
+      "/blob/13253d2/tests/features/cart.feature",
+      "/actions/runs/52523458668",
+    ]) {
+      await expect(
+        study.locator('.hero a[href="' + repo + path + '"]'),
+      ).toBeVisible();
+    }
+    const images = study.locator("main img");
+    await expect(images).toHaveCount(3);
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveAttribute("alt", /.+/);
+      await expect
+        .poll(() =>
+          image.evaluate((el) => (el as HTMLImageElement).naturalWidth),
+        )
+        .toBeGreaterThan(0);
+    }
+    expect(
+      await study.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await expect(study.locator("footer a").first()).toHaveAttribute(
+      "href",
+      "/" + locale + "#work",
+    );
+    await study.close();
+  }
+});

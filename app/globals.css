@@ -567,3 +567,28 @@ header {
   outline: 3px solid var(--foreground);
   outline-offset: 2px;
 }
+
+.featured-project + .featured-project {
+  margin-top: 1.5rem;
+  container-type: inline-size;
+}
+.featured-project + .featured-project h3 {
+  font-size: min(10cqi, 3.5rem);
+}
+.case.automation h1 {
+  font-size: min(13vw, 6rem);
+}
+@media (min-width: 900px) {
+  .case.automation h1 {
+    font-size: min(6.8vw, 6rem);
+  }
+}
+@media (min-width: 1000px) {
+  .featured-project + .featured-project h3 {
+    font-size: 6.8cqi;
+  }
+}
+.upcoming a:last-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 2;
+}

@@ -47,6 +47,7 @@ for (const [
       for (const path of [
         "",
         "/projects/ourtrip",
+        "/projects/playwright-automation-framework",
         ...upcoming.map(({ slug }) => "/projects/" + slug),
       ]) {
         await page.goto("/" + locale + path);
@@ -69,7 +70,7 @@ for (const [
             origin + "/" + (lang === "x-default" ? "en" : lang) + path,
           );
         }
-        const caseStudy = path === "/projects/ourtrip";
+        const caseStudy = path === "/projects/ourtrip" || path === "/projects/playwright-automation-framework";
         await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", origin + "/" + locale + path);
         await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", await page.title());
         await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(path && !caseStudy ? 1 : 0);
@@ -98,6 +99,7 @@ for (const [
 for (const path of [
   "?from=test#contact",
   "/projects/ourtrip#chapter-4",
+  "/projects/playwright-automation-framework#chapter-3",
   "/projects/ai-powered-testing#main",
 ]) {
   test("language switch preserves " + path, async ({ page }) => {

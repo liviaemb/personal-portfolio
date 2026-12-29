@@ -50,7 +50,7 @@ export function ProjectCard({
     <article className="featured-project">
       <div>
         <small>{project.copy.study}</small>
-        <h3>{project.name}</h3>
+        <h3 lang="en">{project.name}</h3>
         <p>{project.copy.summary}</p>
       </div>
       <Image
@@ -66,6 +66,7 @@ export function ProjectCard({
           href={"/" + locale + project.slug}
         >
           {project.copy.read}
+          <span className="sr-only"> — {project.name}</span>
           <ExternalArrow />
         </Link>
         <ProjectLinks project={project} />
@@ -111,7 +112,7 @@ export function UpcomingGrid({
           className={theme}
         >
           <span aria-hidden="true" className="flex justify-between font-mono">
-            / 0{i + 2}
+            / 0{i + 3}
             <span>↗</span>
           </span>
           <h3 lang="en">{title}</h3>

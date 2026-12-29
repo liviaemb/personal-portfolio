@@ -1,10 +1,5 @@
 export const upcoming = [
   {
-    slug: "playwright-automation-framework",
-    title: "Playwright Automation Framework",
-    theme: "bg-lime",
-  },
-  {
     slug: "rest-assured-api-testing",
     title: "REST Assured API Testing",
     theme: "bg-wine text-cream",
