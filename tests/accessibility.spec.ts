@@ -11,6 +11,7 @@ for (const locale of ["en", "pt-BR", "es", "fr"]) {
       for (const path of [
         "",
         "/projects/ourtrip",
+        "/projects/playwright-automation-framework",
         "/projects/ai-powered-testing",
       ]) {
         const route = "/" + locale + path;
