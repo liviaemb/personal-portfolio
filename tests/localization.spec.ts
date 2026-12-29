@@ -48,6 +48,7 @@ for (const [
         "",
         "/projects/ourtrip",
         "/projects/playwright-automation-framework",
+        "/projects/rest-assured-api-testing",
         ...upcoming.map(({ slug }) => "/projects/" + slug),
       ]) {
         await page.goto("/" + locale + path);
@@ -70,7 +71,7 @@ for (const [
             origin + "/" + (lang === "x-default" ? "en" : lang) + path,
           );
         }
-        const caseStudy = path === "/projects/ourtrip" || path === "/projects/playwright-automation-framework";
+        const caseStudy = path === "/projects/ourtrip" || path === "/projects/playwright-automation-framework" || path === "/projects/rest-assured-api-testing";
         await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", origin + "/" + locale + path);
         await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", await page.title());
         await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(path && !caseStudy ? 1 : 0);

@@ -1,6 +1,7 @@
 import { Beetle } from "../beetle";
 import { Contact } from "../contact";
 import { ProjectCard, UpcomingGrid } from "../projects/components";
+import { restAssured } from "../projects/rest-assured";
 import { playwright } from "../projects/playwright";
 import { ourtrip } from "../projects/ourtrip";
 import { Metrics } from "../metrics";
@@ -30,6 +31,7 @@ export default async function Home({ params }: Props) {
       <div className="min-w-0">
         <ProjectCard project={ourtrip(locale)} locale={locale} />
         <ProjectCard project={playwright(locale)} locale={locale} />
+        <ProjectCard project={restAssured(locale)} locale={locale} />
         <UpcomingGrid locale={locale} status={t("construction")} />
       </div>
     ),

@@ -588,7 +588,3 @@ header {
     font-size: 6.8cqi;
   }
 }
-.upcoming a:last-child {
-  grid-column: 1 / -1;
-  aspect-ratio: 2;
-}
