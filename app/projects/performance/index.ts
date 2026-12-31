@@ -14,7 +14,7 @@ export function performanceLab(locale: string) {
     cover: { src: "/quickpizza.svg", width: 920, height: 560 },
     copy,
     links: [
-      { label: copy.source, href: repo + "/tree/" + revision },
+      { label: copy.source, href: repo + "/tree/5b2bf7b69a865eb09a24502951f06a01c3c94b8d" },
       { label: copy.test, href: repo + "/blob/" + revision + "/pizza.js" },
       { label: "CI · Smoke", href: repo + "/actions/runs/52978212312" },
     ],
