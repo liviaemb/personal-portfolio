@@ -1,3 +1,4 @@
+import { performanceLab } from "../projects/performance";
 import { Beetle } from "../beetle";
 import { Contact } from "../contact";
 import { ProjectCard, UpcomingGrid } from "../projects/components";
@@ -32,6 +33,7 @@ export default async function Home({ params }: Props) {
         <ProjectCard project={ourtrip(locale)} locale={locale} />
         <ProjectCard project={playwright(locale)} locale={locale} />
         <ProjectCard project={restAssured(locale)} locale={locale} />
+        <ProjectCard project={performanceLab(locale)} locale={locale} />
         <UpcomingGrid locale={locale} status={t("construction")} />
       </div>
     ),

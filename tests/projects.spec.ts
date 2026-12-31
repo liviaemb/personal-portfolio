@@ -85,6 +85,7 @@ for (const [locale, status] of Object.entries({
       "OURTRIP",
       "Playwright Automation Framework",
       "REST Assured API Testing",
+      "Performance Testing Lab",
     ]);
     await expect(page.locator(".hero svg g")).toHaveAttribute(
       "transform",
@@ -106,13 +107,11 @@ for (const [locale, status] of Object.entries({
     } else expect(layout.stacked).toBe(true);
     const cards = page.locator(".upcoming a");
     await expect(cards.locator("h3")).toHaveText([
-      "Performance Testing Lab",
       "AI-Powered Testing",
     ]);
     const boxes = await cards.evaluateAll((nodes) =>
       nodes.map((n) => n.getBoundingClientRect().toJSON()),
     );
-    expect(boxes[0].top).toBe(boxes[1].top);
     for (const [i, card] of (await cards.all()).entries()) {
       expect(
         Math.abs(boxes[i].width - boxes[i].height),
@@ -139,6 +138,14 @@ for (const [locale, status] of Object.entries({
 }
 
 for (const studyCase of [
+  {
+    title: "Performance Testing Lab",
+    id: "performance-testing-lab",
+    source: "/tree/b2db724f15ac15b19539f2b7d9cf4ca8639db33a",
+    scenario: "/blob/b2db724f15ac15b19539f2b7d9cf4ca8639db33a/pizza.js",
+    run: "/actions/runs/52978212312",
+    images: 1,
+  },
   {
     title: "Playwright Automation Framework",
     id: "playwright-automation-framework",
@@ -174,7 +181,7 @@ for (const studyCase of [
       );
       await expect(study.locator("main section")).toHaveCount(4);
       for (const path of [
-        "",
+        studyCase.source ?? "",
         studyCase.scenario,
         studyCase.run,
       ]) {
