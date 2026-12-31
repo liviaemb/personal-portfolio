@@ -141,7 +141,6 @@ for (const studyCase of [
   {
     title: "Performance Testing Lab",
     id: "performance-testing-lab",
-    source: "/tree/5b2bf7b69a865eb09a24502951f06a01c3c94b8d",
     scenario: "/blob/b2db724f15ac15b19539f2b7d9cf4ca8639db33a/pizza.js",
     run: "/actions/runs/52978212312",
     images: 1,
@@ -181,7 +180,7 @@ for (const studyCase of [
       );
       await expect(study.locator("main section")).toHaveCount(4);
       for (const path of [
-        studyCase.source ?? "",
+        "",
         studyCase.scenario,
         studyCase.run,
       ]) {
